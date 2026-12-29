@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="전기기능사">
+<meta name="theme-color" content="#0e141d">
+<title>전기기능사 필기 · 랜덤 문제</title>
+<style>
+:root {
+  color-scheme:dark;
+  --paper:#0e141d;--card:#18212e;--soft:#212d3b;--ink:#f1f5fc;--sub:#abb9c9;--line:#2a3849;--frame:#415369;
+  --accent:#63e6c2;--onAccent:#0c2825;--key:#b9f7e4;--onKey:#0c2825;--focus:#a1f6e0;--wash:#173b39;
+  --ok:#83e8bf;--okbg:#163531;--no:#ffaaa2;--nobg:#3b252d;--lift:none;
+  --l1:#94502a;--l2:#15171b;--l3:#969ba3;--n:#2679d8;
+  --radius:20px;--btn:12px;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",Arial,sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+button{cursor:pointer;padding:0;border:0;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+button,select,input,summary{outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus)}
+svg.ico{width:20px;height:20px;flex:none;vertical-align:middle}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.3vw,34px);line-height:1.3;letter-spacing:-.058em;font-weight:800}
+h2{font-size:18px;letter-spacing:-.045em;line-height:1.35}
+.wrap{width:min(1040px,calc(100% - 80px));margin:auto}
+.mast{background:var(--card);border-bottom:1px solid var(--line)}
+.mastInner,.brand,.headline,.total,.top,.panelTitle,.panelTitle h2,.link,#resume,.topics,footer{display:flex;align-items:center}
+.mastInner,.headline,.top,.panelTitle,footer{justify-content:space-between;gap:12px}
+.mastInner{min-height:76px}
+.brand{gap:10px;font-size:20px;font-weight:800;letter-spacing:-.055em;white-space:nowrap}
+.brandIcon{flex:none;width:35px;height:auto}
+.home{padding:clamp(26px,5.2vh,60px) 0 36px}
+.headline{margin-bottom:23px}
+.total{color:var(--sub);font-size:14px;letter-spacing:-.02em;gap:11px;font-variant-numeric:tabular-nums}
+.total b{color:var(--ink);margin-left:2px}
+.total i{height:11px;width:1px;background:var(--frame)}
+.total svg{width:18px}
+#resume{width:100%;padding:14px 20px;margin-bottom:17px;gap:10px;background:var(--wash);border-radius:var(--btn);font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))}
+#resume span{margin-left:auto;font:700 14px var(--mono)}
+.setup{display:grid;grid-template-columns:1.32fr 1fr;gap:22px}
+.panel,.config,.tool{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--lift);background:var(--card)}
+.panel{display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;padding:26px 30px 32px;overflow:hidden}
+.panelTitle h2{display:flex;gap:8px;align-items:center}
+.panelTitle svg{color:var(--accent);width:19px}
+.panelTitle i{width:57px;height:13px;transform:skewX(-27deg);background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 10px);opacity:.88}
+.rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin:auto 0;isolation:isolate}
+.breaker{display:flex;flex-direction:column;color:inherit;align-items:center;position:relative;border-radius:10px;text-align:center}
+.module{display:flex;flex-direction:column;width:100%;align-items:center;position:relative;border-radius:9px}
+.modTop{display:flex;align-items:center;justify-content:space-between;width:100%;font:700 13px/1 var(--mono);letter-spacing:.025em}
+.led,.screw{display:block;width:9px;height:9px;border-radius:50%;background:#acb0b4}
+.module strong{font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.045em}
+.schematic,.rocker,.stateText,.nightIcon,.screw{display:none}
+.rocker small{font:700 12px/1 var(--mono);letter-spacing:.05em;position:absolute;color:#b6bbc1;top:13px}
+.toggle{position:absolute;bottom:3px;left:2px;right:2px;height:52%;border-radius:5px;background:linear-gradient(0deg,#272b30,#474c54 70%,#5f656e);box-shadow:0 2px 4px #000c,inset 0 -4px 0 #171a20,inset 0 1px #85898f;display:grid;align-content:center;justify-items:center;gap:4px}
+.toggle i{background:#1e232a;width:66%;height:2px;border-radius:2px;box-shadow:0 1px #ffffff36}
+.on .toggle{top:3px;bottom:auto;background:linear-gradient(#5b6066,#35393f);box-shadow:0 3px 5px #000b,inset 0 -4px 0 #161a20,inset 0 1px #8c9297}
+.on .rocker small{top:auto;bottom:11px;color:var(--accent)}
+.night .panelTitle i{height:19px;background:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 5px);transform:none;clip-path:polygon(0 40%,20% 30%,30% 0,50% 40%,70% 30%,80% 10%,100% 40%,100% 65%,85% 83%,60% 68%,40% 100%,20% 60%,0 80%)}
+.night .rack{grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0}
+.night .module{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:1fr auto;column-gap:14px;background:#101924;border:1px solid #313f51;min-height:104px;padding:20px;text-align:left;border-radius:14px}
+.night .nightIcon{display:flex;align-items:center;justify-content:center;grid-column:1;grid-row:1/3;color:#a6bace}
+.nightIcon .ico{width:28px;height:28px}
+.night .modTop{grid-column:2/4;grid-row:1;color:var(--sub);align-self:end;margin-bottom:7px}
+.night .module strong{grid-row:2;grid-column:2/4;align-self:start}
+.night .led{background:var(--wire);box-shadow:0 0 0 1px #ffffff3b}
+.night .on .module{background:var(--wash);border-color:var(--accent);color:var(--accent)}
+.night .on .nightIcon,.night .on .modTop{color:var(--accent)}
+.night .on .led{background:var(--accent);box-shadow:0 0 10px #54f3c193}
+.night .on .stateText{display:block;position:absolute;right:16px;bottom:22px;font:700 11px var(--mono);letter-spacing:.04em}
+.config{padding:27px 29px 29px;display:flex;flex-direction:column;justify-content:space-between;gap:23px}
+.config h2,.topics label{font-size:16px;font-weight:750}
+.topics{justify-content:space-between;gap:18px}
+.topics select{flex:auto;max-width:80%;font-size:15px;border:1px solid var(--frame);background-color:var(--card);height:43px;padding:0 10px;border-radius:var(--btn)}
+.seg{margin-top:10px;display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;background:var(--soft);border-radius:var(--btn);padding:4px;gap:3px}
+.chip{min-height:43px;border-radius:calc(var(--btn) - 3px);font-size:15px;color:var(--sub);font-weight:600}
+.chip.on{background:var(--key);color:var(--onKey);font-weight:700;box-shadow:0 2px 3px #1016210a}
+.hint{margin-top:9px;color:var(--sub);font-size:14px}
+.main,.ghost{display:flex;gap:12px;align-items:center;justify-content:center;width:100%;padding:13px 14px;min-height:55px;border-radius:var(--btn);font-size:17px;font-weight:750;line-height:1.35;letter-spacing:-.035em}
+.main{color:var(--onAccent);background:var(--accent);margin-top:18px}
+.main .ico{width:21px;height:21px;stroke-width:2.2}
+#go{margin-top:3px;min-height:58px;font-size:18px}
+.ghost{background:var(--card);border:1px solid var(--frame);margin-top:12px}
+.main:disabled,.ghost:disabled{opacity:.45}
+.toolTitle{font-size:21px;margin:35px 0 15px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tool{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:23px 18px;text-align:left;border-radius:calc(var(--radius) * .8)}
+.toolIcon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--ink);background:var(--soft)}
+.toolIcon .ico{width:22px;height:22px}
+#mock .toolIcon{background:var(--wash);color:var(--ink)}
+.tool b,.tool small{display:block}
+.tool b{font-size:16px}
+.tool small{color:var(--sub);font-size:13px;margin-top:3px}
+.tool>.ico{color:var(--sub);width:16px}
+.tool:disabled{background:color-mix(in srgb,var(--paper) 45%,var(--card));color:var(--sub)}
+.tool:disabled .toolIcon{color:var(--sub)}
+.tool:disabled>.ico{visibility:hidden}
+footer{align-items:flex-start;margin-top:20px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+details summary{cursor:pointer}
+footer summary{display:inline-flex;align-items:center;gap:6px;min-height:42px;list-style:none}
+footer summary::-webkit-details-marker{display:none}
+footer summary:after{content:"";width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg);margin-left:4px}
+footer details[open] summary:after{transform:translateY(1px) rotate(-135deg)}
+footer .ico{width:16px;height:16px}
+footer p{margin-top:3px;line-height:1.7}
+footer #clr{font-weight:500;font-size:13px}
+/* 문제, 해설과 학습 도구 */
+.in{width:min(760px,calc(100% - 64px));margin:0 auto}
+.band{padding:30px 0 0}
+.band .in,main.in{background:var(--card);border:1px solid var(--line);padding:27px 36px 0;border-radius:var(--radius) var(--radius) 0 0;border-bottom:none}
+main.in{margin-bottom:60px;padding:22px 36px 35px;border-top:none;border-bottom:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--lift)}
+.band h1{font-size:27px}
+.top{min-height:44px}
+.top .link{flex:none}
+.link{gap:6px;color:var(--sub);font-size:14px;min-height:42px;font-weight:600}
+.link svg{width:17px}
+.progressLabel{font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
+#clock{font:700 20px/1 var(--mono);letter-spacing:0;background:var(--wash);padding:8px 12px;border-radius:7px}
+.bar{background:var(--soft);border-radius:8px;height:7px;margin:9px 0 26px;overflow:hidden}
+.bar>div,.sub i{display:block;height:100%;background:var(--accent)}
+.tag{font-weight:600;font-size:14px;color:var(--sub)}
+.tag em{color:var(--frame);margin:0 .6em;font-style:normal}
+.q{margin-top:10px;font-size:23px;line-height:1.55;letter-spacing:-.04em;font-weight:750}
+.q span{font-size:.91em;font-weight:500}
+.code{background:var(--wash);padding:2px 7px;border-radius:5px}
+.q .code{font-size:inherit;font-weight:inherit}
+.opt{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;min-height:64px;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:var(--btn);margin-bottom:10px;text-align:left;font-size:17px;line-height:1.55;padding:12px 16px}
+.opt i{display:grid;place-items:center;width:34px;height:34px;background:var(--soft);border-radius:50%;font:700 16px var(--mono);letter-spacing:0}
+.opt strong{font-size:13px;white-space:nowrap}
+.opt.sel{background:var(--wash);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.opt.sel i{background:var(--key);color:var(--onKey)}
+.opt.ok,b.ok{color:var(--ok)}
+.opt.no,b.no{color:var(--no)}
+.opt.ok,.opt.no{border-color:currentColor}
+.opt.ok{background:var(--okbg);font-weight:700}
+.opt.no{background:var(--nobg)}
+.opt.ok i{background:var(--ok);color:var(--card)}
+.opt.no i{background:var(--no);color:var(--card)}
+.exp{margin-top:18px;padding:18px;border-radius:var(--btn);background:var(--soft);line-height:1.75}
+.verdict{display:flex;align-items:center;gap:7px;font-size:19px}
+.tip{padding:11px 14px;border-radius:9px;background:var(--wash);margin-top:12px;font-size:15px}
+.tip b{font-size:14px!important;margin-right:6px}
+.muted{color:var(--sub);font-size:14px;line-height:1.7}
+.two{display:flex;gap:10px}
+#sub.ghost{border:none;background:var(--soft);font-size:15px;min-height:46px}
+#left{text-align:center}
+.score{font-size:74px;letter-spacing:-.07em;line-height:1.24;font-weight:800}
+.score small{font-size:.45em;letter-spacing:-.02em;margin-left:3px}
+.band p{margin-top:10px}
+.sub{display:grid;grid-template-columns:75px 1fr 70px;align-items:center;gap:12px;margin:12px 0}
+.sub b{text-align:right;font-variant-numeric:tabular-nums}
+.sub div{background:var(--soft);height:11px;border-radius:8px;overflow:hidden}
+.sub i{border-radius:8px;background:var(--accent)!important}
+main.in h2{font-size:20px;margin:30px 0 0;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.fn{padding:18px 0;border-bottom:1px solid var(--line);line-height:1.7}
+.fn>b{font-size:17px}
+.h{display:block;font-weight:650;margin-top:17px}
+main.in>.h:first-child{margin-top:0}
+.field{width:100%;padding:12px 14px;min-height:50px;background:var(--card);color:var(--ink);border:1px solid var(--frame);border-radius:var(--btn);margin-top:7px;font-size:16px}
+.fm{font-weight:700;font-size:22px;line-height:1.6;margin-top:14px;letter-spacing:0}
+.stp{padding:4px 0}
+.stp>b:first-child{margin-right:7px}
+main.in details{background:var(--soft);border-radius:var(--btn);padding:14px 17px}
+main.in summary{font-weight:650}
+@media(hover:hover){
+ button:not(:disabled),.module{transition:background-color .15s,border-color .15s,transform .15s,filter .18s}
+ .tool:not(:disabled):hover,.opt:enabled:not(.sel):hover{border-color:var(--sub);transform:translateY(-1px)}
+ .breaker:not(.on):hover .module{transform:translateY(-2px);filter:brightness(1.06)}
+ .main:enabled:hover{filter:brightness(.96)}
+ .chip:not(.on):hover,.link:hover,summary:hover{color:var(--ink)}
+ .chip:not(.on):hover{background:var(--card)}
+ .ghost:enabled:hover{border-color:var(--ink)}
+}
+button:active:not(:disabled){transform:translateY(1px)}
+@media(max-width:1070px){
+ .wrap{width:calc(100% - 56px)}
+ .setup{gap:16px;grid-template-columns:1.24fr 1fr}
+ .panel,.config{padding:24px}
+ .tools{gap:12px}
+ .tool{padding:20px 14px;gap:10px}
+ .tool>.ico{display:none}
+ .tool small{font-size:12px}
+ .toolIcon{width:36px;height:36px}
+ .rack{gap:7px}
+ .night .module{column-gap:10px;padding:16px}
+ .night .on .stateText{display:none}
+}
+@media(max-width:940px){
+ .wrap{width:calc(100% - 40px)}
+ .panel,.config{padding:22px 19px}
+ .config{gap:18px}
+ .tools{grid-template-columns:1fr 1fr}
+ .tool{padding:18px}
+ .tool small{font-size:13px}
+ .tool>.ico{display:block}
+ .module strong{font-size:15px}
+ .chip{font-size:14px}
+}
+@media(max-width:790px){
+ .wrap{width:min(560px,calc(100% - 36px))}
+ .setup{grid-template-columns:1fr;gap:16px}
+ .mastInner{min-height:66px}
+ .brand{font-size:18px;gap:8px}
+ .brandIcon{width:31px}
+ .home{padding-top:25px}
+ .headline{margin-bottom:17px}
+ .headline h1{font-size:25px}
+ .total{font-size:13px;gap:7px}
+ .total svg{display:none}
+ .panel{padding:21px 25px 25px}
+ .rack{gap:9px}
+ .rocker small{top:10px;font-size:11px}
+ .on .rocker small{bottom:9px}
+ .night .rack{margin:17px 0 0;gap:9px}
+ .night .module{min-height:76px;padding:14px}
+ .config{padding:20px 22px;gap:18px}
+ .chip{font-size:15px}
+ #go{min-height:54px;margin-top:1px;font-size:17px}
+ .toolTitle{margin-top:26px;font-size:19px}
+ .in{width:min(650px,calc(100% - 36px))}
+ .band .in,main.in{padding:22px 24px}
+ .band .in{padding-bottom:0}
+ .band{padding-top:22px}
+}
+@media(max-width:530px){
+ .wrap{width:calc(100% - 32px)}
+ .mastInner{min-height:62px;gap:4px}
+ .brand{gap:7px;font-size:16px}
+ .brandIcon{width:27px}
+ .home{padding-top:20px}
+ .headline{gap:8px;flex-wrap:wrap;margin-bottom:14px}
+ .headline h1{font-size:23px}
+ .total{font-size:12px;gap:6px}
+ .total b{margin-left:0}
+ #resume{padding:11px 13px;font-size:14px;gap:7px;margin-bottom:12px}
+ .panel,.config{border-radius:16px}
+ .panel{padding:17px 16px 21px}
+ .panelTitle h2{font-size:16px;gap:5px}
+ .panelTitle i{height:10px;width:46px}
+ .panelTitle svg{height:17px;width:17px}
+ .setup{gap:13px}
+ .rack{gap:6px}
+ .modTop{font-size:11px}
+ .led{width:7px;height:7px}
+ .rocker small{font-size:10px;top:9px}
+ .on .rocker small{bottom:8px}
+ .toggle{gap:3px}
+ .module strong{font-size:clamp(13px,3.65vw,15px)}
+ .config{gap:14px;padding:17px 16px}
+ .config h2,.topics label{font-size:15px}
+ .topics select{font-size:16px}
+ .seg{margin-top:7px;padding:3px;gap:2px}
+ .chip{font-size:14px;min-height:41px}
+ #go{min-height:51px;font-size:16px;margin-top:2px}
+ .tools{gap:10px}
+ .toolTitle{margin:23px 0 12px;font-size:18px}
+ .tool{display:flex;align-items:flex-start;flex-direction:column;gap:8px;position:relative;padding:16px}
+ .tool b{font-size:15px}
+ .tool small{font-size:12px;margin-top:1px}
+ .tool>.ico{position:absolute;top:18px;right:13px}
+ .toolIcon{width:32px;height:32px;border-radius:9px}
+ .toolIcon svg{height:19px;width:19px}
+ footer{margin-top:10px;gap:2px}
+ .in{width:100%}
+ .band{padding:0}
+ .band .in,main.in{border-radius:0;border-width:0;padding:13px 18px 0;box-shadow:none}
+ main.in{padding:19px 18px 34px;min-height:48vh;margin-bottom:0}
+ body:has(.band){background:var(--card)}
+ .top{gap:8px}
+ .progressLabel{font-size:14px}
+ .link{font-size:13px;gap:4px}
+ #clock{font-size:16px;padding:7px}
+ .bar{height:6px;margin:6px 0 18px}
+ .tag{font-size:13px}
+ .q{font-size:20px;margin-top:8px}
+ .opt{grid-template-columns:29px 1fr auto;padding:11px 12px;gap:9px;font-size:16px;min-height:58px}
+ .opt span:last-child{grid-column:2/-1}
+ .opt i{width:29px;height:29px;font-size:14px}
+ .opt strong{font-size:12px}
+ .exp{padding:14px}
+ .band h1{font-size:23px}
+ .score{font-size:60px}
+ .main,.ghost{font-size:16px;min-height:50px}
+ .fm{font-size:19px}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 24px)}
+ .total{font-size:11px;gap:4px}
+ .headline h1{font-size:21px}
+ .tool{padding:13px}
+ .chip{font-size:13px}
+ .brand{font-size:15px}
+ .panel{padding-inline:13px}
+ .night .module{padding:11px}
+ .link svg{display:none}
+}
+@media(max-width:345px){
+ .total{display:none}
+ .module strong{font-size:12px}
+ .config{padding:15px 13px}
+ .brand{font-size:14px}
+ .opt{font-size:15px}
+ .sub{font-size:14px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body class="night">
+<div class="mast"><div class="wrap mastInner">
+<div class="brand"><svg class="brandIcon" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--accent)"/><path d="M21 5 8 23h10l-2 12 16-20H21l4-10z" fill="var(--onAccent)"/></svg><span>전기기능사 필기</span></div>
+</div></div>
+<div id="app"></div>
+<script>
+// ===== 분류: 과목 → 단원 =====
+const SUBJ={
+ "전기이론":["정전기·콘덴서","자기·전자유도","직류회로","교류회로","전열·전기화학"],
+ "전기기기":["직류기","변압기","유도기","동기기","전력전자"],
+ "전기설비":["전선·공구","배선공사","접지·보호","전선로·배전","특수장소·조명"]
+};
+const CATS=Object.values(SUBJ).flat();
+const subjOf=c=>Object.keys(SUBJ).find(s=>SUBJ[s].includes(c));
+
+// ===== 개념: [이름, 설명, 외우기 팁] =====
+const KD={
+"정전기·콘덴서":[
+["쿨롱의 법칙","두 전하 사이의 힘은 전하량의 곱에 비례하고 거리의 제곱에 반비례한다","F = 9×10⁹ × Q₁Q₂/r². 거리가 2배면 힘은 1/4."],
+["전기장의 세기","단위 양전하(+1 C)를 놓았을 때 받는 힘으로, 단위는 V/m이다","F = QE. 힘을 전하로 나눈 값."],
+["전위","단위 양전하를 무한히 먼 곳에서 그 점까지 옮기는 데 필요한 일로, 단위는 V이다","전기의 '높이'. 물이 높은 곳에서 흐르듯 전류도 높은 쪽에서 흐른다."],
+["정전용량","전하를 저장할 수 있는 능력으로, 단위는 F(패럿)이다","Q = CV → C = Q/V. 물통의 크기."],
+["콘덴서의 병렬 접속","각 콘덴서에 걸리는 전압이 같고, 합성 용량은 각 용량의 합이다","저항과 반대! 콘덴서는 병렬이 더하기."],
+["콘덴서의 직렬 접속","각 콘덴서에 저장되는 전하량이 같고, 합성 용량은 가장 작은 용량보다도 작아진다","저항의 병렬 공식과 같다: 곱/합."],
+["전기력선","양전하에서 나와 음전하로 들어가며 서로 교차하지 않고, 도체 표면에 수직이다","+에서 나와 -로. 등전위면과도 직각."],
+["정전 유도","대전체를 가까이 하면 도체의 가까운 쪽에는 반대 종류, 먼 쪽에는 같은 종류의 전하가 나타난다","가까운 쪽은 '반대끼리 끌림'."],
+["정전 차폐","도체로 둘러싸고 접지해 외부 전기장의 영향을 막는다","차폐 = 가려서 막기."],
+["전해 콘덴서","극성이 있어 직류 회로에 쓰며, 소형으로 큰 용량을 얻을 수 있다","+, - 다리를 바꾸면 안 되는 콘덴서."],
+["바리콘","전극이 겹치는 면적을 바꿔 용량을 조절할 수 있는 가변 콘덴서이다","VARIable CONdenser = 변하는 콘덴서. 옛날 라디오 주파수 맞추기."],
+["유전율","전기장 안에서 물질이 분극되어 전하를 축적하는 정도로, 단위는 F/m이다","ε = ε₀ × εs. 진공의 비유전율은 1."]
+],
+"자기·전자유도":[
+["플레밍의 왼손 법칙","자기장 안에서 전류가 흐르는 도체가 받는 힘의 방향을 알 수 있으며, 전동기의 원리이다","왼손 = 전동기. 엄지 F(힘), 검지 B(자기장), 중지 I(전류)."],
+["플레밍의 오른손 법칙","자기장 안에서 도체를 움직일 때 생기는 유도 기전력의 방향을 알 수 있으며, 발전기의 원리이다","오른손 = 발전기. '오발, 왼전'."],
+["앙페르의 오른나사 법칙","전류의 방향을 알면 그 주위에 생기는 자기장의 방향을 알 수 있다","나사 진행 방향 = 전류, 돌리는 방향 = 자기장."],
+["비오-사바르의 법칙","도선의 미소 부분에 흐르는 전류가 만드는 자기장의 세기를 구한다","앙페르는 '방향', 비오-사바르는 '세기'."],
+["패러데이의 전자유도 법칙","유도 기전력의 크기는 코일의 감은 수와 자속의 시간 변화율의 곱에 비례한다","패러데이는 '크기', 렌츠는 '방향'."],
+["렌츠의 법칙","유도 기전력은 자속의 변화를 방해하는 방향으로 생긴다","청개구리 법칙. e = -N·ΔΦ/Δt의 마이너스(-)."],
+["히스테리시스 곡선","가로축은 자기장의 세기(H), 세로축은 자속 밀도(B)이며, 세로축과 만나는 점이 잔류 자기, 가로축과 만나는 점이 보자력이다","세로 = 잔류 자기, 가로 = 보자력. 면적은 손실."],
+["강자성체","철, 니켈, 코발트처럼 자기장 방향으로 강하게 자화되며 비투자율이 1보다 훨씬 크다","'철니코'만 외우면 끝."],
+["상자성체","알루미늄, 백금, 산소처럼 자기장과 같은 방향으로 약하게 자화된다","상(相) = 같은 방향. '알백산'."],
+["반자성체","구리, 은, 금, 비스무트처럼 자기장과 반대 방향으로 약하게 자화된다","반(反) = 반대. 비투자율이 1보다 작다."],
+["자기 저항","자속의 흐름을 방해하는 정도로, 단위는 AT/Wb이다","전기 회로의 저항과 짝. R = F/Φ."],
+["기자력","자속을 만드는 원동력으로, 코일의 감은 수와 전류의 곱이며 단위는 AT이다","F = NI. 전기 회로의 기전력과 짝."],
+["자체 인덕턴스","코일에 흐르는 자기 전류의 변화로 자신에게 기전력이 유도되는 정도이며, 감은 수의 제곱에 비례한다","L = NΦ/I. 단위 H(헨리)."],
+["상호 인덕턴스","한 코일의 전류 변화가 이웃한 다른 코일에 기전력을 유도하는 정도이다","M = k√(L₁L₂). 변압기의 원리."]
+],
+"직류회로":[
+["옴의 법칙","전류는 전압에 비례하고 저항에 반비례한다","I = V/R. 삼각형 위에 V, 아래에 I와 R."],
+["키르히호프 제1법칙","회로의 한 접속점에 들어오는 전류의 합과 나가는 전류의 합은 같다","1 = 전류(점). 갈림길에서 들어온 차 수 = 나간 차 수."],
+["키르히호프 제2법칙","폐회로에서 기전력의 합과 전압 강하의 합은 같다","2 = 전압(고리). 한 바퀴 돌면 제자리."],
+["저항의 직렬 접속","모든 저항에 흐르는 전류가 같고, 전압은 저항값에 비례해 나뉜다","외길이니 전류가 같다. R = R₁ + R₂."],
+["저항의 병렬 접속","모든 저항에 걸리는 전압이 같고, 전류는 저항값에 반비례해 나뉜다","두 개면 곱/합. 합성값은 가장 작은 것보다 작다."],
+["배율기","전압계의 측정 범위를 넓히기 위해 전압계와 직렬로 연결하는 저항이다","'배직분병': 배율기 직렬, 분류기 병렬."],
+["분류기","전류계의 측정 범위를 넓히기 위해 전류계와 병렬로 연결하는 저항이다","전류를 '나눠(分)' 흘리려면 옆길(병렬)이 필요."],
+["휘트스톤 브리지","검류계에 전류가 흐르지 않는 평형 조건을 이용해 미지의 저항을 정밀하게 측정한다","평형 = 마주 보는 저항의 곱이 같다."],
+["전도율","저항률의 역수로, 전류가 흐르기 쉬운 정도이며 단위는 ℧/m이다","저항(Ω)을 뒤집은 모양 ℧."],
+["최대 전력 전달 조건","부하 저항과 전원의 내부 저항이 같을 때 부하에서 소비되는 전력이 가장 크다","R = r. 이때 Pmax = E²/4R."]
+],
+"교류회로":[
+["실효값","교류와 같은 열효과를 내는 직류의 크기로, 사인파에서는 최댓값의 1/√2(0.707)배이다","콘센트의 220 V가 바로 실효값."],
+["평균값","순시값의 반주기 평균으로, 사인파에서는 최댓값의 2/π(0.637)배이다","크기 순서: 최댓값 > 실효값 > 평균값."],
+["파고율","최댓값을 실효값으로 나눈 값으로, 사인파에서는 1.414이다","파'고' = 높은(최댓값) 게 위. '고최실'."],
+["파형률","실효값을 평균값으로 나눈 값으로, 사인파에서는 1.11이다","'형실평'. 구형파는 파고율도 파형률도 1."],
+["유도성 리액턴스","주파수에 비례하며, 전류의 위상을 전압보다 90° 뒤지게 한다","XL = 2πfL. 코일은 전류가 늦다(지상)."],
+["용량성 리액턴스","주파수에 반비례하며, 전류의 위상을 전압보다 90° 앞서게 한다","XC = 1/(2πfC). 콘덴서는 전류가 빠르다(진상)."],
+["직렬 공진","유도성과 용량성 리액턴스가 같아져 임피던스가 최소, 전류가 최대가 된다","직렬 = 전류 최대. 역률은 1."],
+["병렬 공진","유도성과 용량성 서셉턴스가 같아져 임피던스가 최대, 전류가 최소가 된다","직렬과 정반대."],
+["역률","피상전력에 대한 유효전력의 비율로, cosθ로 나타낸다","보낸 전기 중 실제로 일한 비율. cosθ = R/Z(직렬)."],
+["유효전력","부하에서 실제로 소비되어 일을 하는 전력으로, 단위는 W이다","P = VI cosθ. 맥주잔의 맥주."],
+["무효전력","전원과 부하 사이를 오갈 뿐 실제 일을 하지 않는 전력으로, 단위는 Var이다","Pr = VI sinθ. 맥주잔의 거품."],
+["피상전력","전압과 전류의 실효값을 곱한 겉보기 전력으로, 단위는 VA이다","Pa = VI = √(P² + Pr²). 맥주잔 전체."],
+["Y결선","선간 전압은 상전압의 √3배이고, 선전류와 상전류는 같다","Y는 전압이 √3배 (갈라진 가지 두 개의 전압차)."],
+["Δ결선","선간 전압과 상전압은 같고, 선전류는 상전류의 √3배이다","Δ는 전류가 √3배."],
+["2전력계법","단상 전력계 두 대로 3상 전력을 측정한다","P = P₁ + P₂."],
+["시정수","스위치를 닫은 뒤 전류가 정상값의 63.2%에 이르는 데 걸리는 시간이다","RL 회로 L/R, RC 회로 RC. 클수록 천천히."],
+["비사인파 교류","직류분, 기본파, 고조파의 합으로 분해할 수 있는 파형이다","푸리에 분석: 직류분 + 기본파 + 고조파."]
+],
+"전열·전기화학":[
+["줄의 법칙","도체에 생기는 열량은 전류의 제곱, 저항, 시간에 비례한다","H = 0.24I²Rt [cal]. 전기장판의 원리."],
+["제베크 효과","서로 다른 두 금속을 접합해 두 접점에 온도차를 주면 기전력이 생긴다","열 → 전기. 열전대 온도계."],
+["펠티에 효과","서로 다른 두 금속의 접합부에 전류를 흘리면 열을 흡수하거나 발생한다","전기 → 열. 전자 냉장고. 제베크의 반대."],
+["톰슨 효과","같은 종류의 금속에 온도차를 두고 전류를 흘리면 열을 흡수하거나 발생한다","톰슨만 '같은 금속'."],
+["패러데이의 전기분해 법칙","전극에서 석출되는 물질의 양은 통과한 전기량과 그 물질의 화학 당량에 비례한다","W = KIt [g]."],
+["분극 작용","전지를 쓸 때 양극에 수소 기체가 달라붙어 기전력이 떨어진다","막으려면 감극제를 쓴다."],
+["국부 작용","전극의 불순물 때문에 내부에서 순환 전류가 흘러 쓰지 않아도 전지가 소모된다","막으려면 수은 도금이나 순도 높은 금속."],
+["납축전지","양극은 이산화납(PbO₂), 음극은 납(Pb), 전해액은 묽은 황산을 쓴다","방전하면 양극과 음극 모두 황산납(PbSO₄)이 된다."],
+["2차 전지","방전한 뒤 충전해서 여러 번 다시 쓸 수 있는 전지이다","1차 = 한 번 쓰고 버림, 2차 = 다시 충전."]
+],
+"직류기":[
+["전기자","자속을 끊어 기전력을 유도하는 부분이다","직류기 3요소: 전기자(만든다), 계자(자속), 정류자(직류로)."],
+["계자","전류를 흘려 주자속을 만드는 부분이다","계(界) = 자기장(자계)을 만든다."],
+["정류자","전기자에서 만들어진 교류를 직류로 바꾸는 부분이다","정류 = 흐름을 정리."],
+["브러시","회전하는 정류자에 접촉해 내부 회로와 외부 회로를 연결한다","보통 접촉 저항이 큰 탄소 브러시를 쓴다."],
+["전기자 반작용","전기자 전류가 만든 자속이 주자속을 감소시키고 일그러뜨려 전압 강하와 불꽃을 일으킨다","대책 1등은 보상 권선, 2등은 보극."],
+["보상 권선","주자극 표면에 설치해 전기자 전류와 반대 방향의 전류를 흘려, 전기자 반작용을 없애는 데 가장 효과적이다","전기자와 직렬 연결, 전류는 반대 방향."],
+["보극","주자극 사이에 두어 정류 전압을 만들고 정류를 좋게 하는 작은 자극이다","보극 = 전압 정류, 탄소 브러시 = 저항 정류."],
+["중권","병렬 회로 수가 극수와 같아 저전압·대전류에 알맞은 권선법이다","중권 a = p. '중저대'."],
+["파권","병렬 회로 수가 항상 2개라 고전압·소전류에 알맞은 권선법이다","파권 a = 2. 직렬로 길게 이어 고전압."],
+["타여자 발전기","외부의 독립된 직류 전원으로 여자하므로 잔류 자기가 없어도 발전할 수 있다","타(他) = 남의 전원을 쓴다."],
+["직권 전동기","기동 토크가 커서 전차·크레인에 쓰지만, 무부하로 운전하면 속도가 위험하게 올라간다","무부하 금지, 벨트 운전 금지(벨트가 벗겨지면 무부하)."],
+["분권 전동기","계자 권선과 전기자 권선이 병렬이며, 부하가 변해도 속도가 거의 일정하다","분(分) = 나란히(병렬) = 정속도. 계자가 끊어지면 위험 속도."],
+["차동 복권 발전기","부하가 늘면 단자 전압이 급격히 떨어지는 수하 특성이 있어 용접기 전원에 쓴다","수하 = 아래로 축 늘어짐 → 용접."],
+["전압 제어법","직류 전동기의 속도 제어 중 범위가 넓고 효율이 좋으며, 워드 레오너드 방식이 여기에 속한다","'정토크 제어'."],
+["계자 제어법","직류 전동기의 자속을 바꿔 속도를 조절하는 정출력 제어 방법이다","N = K(V - IaRa)/Φ. 자속이 줄면 속도는 올라간다."],
+["회생 제동","전동기를 발전기로 동작시켜 생긴 전력을 전원으로 되돌려 보내며 제동한다","회생 = 돌려주기. 전기차 브레이크."],
+["발전 제동","전동기를 발전기로 동작시켜 생긴 전력을 저항에서 열로 소비하며 제동한다","회생은 돌려주기, 발전은 저항에서 태우기."],
+["역전 제동(플러깅)","전기자 접속을 반대로 바꿔 역방향 토크로 급정지시킨다","급정지는 플러깅."]
+],
+"변압기":[
+["변압기유","권선의 절연과 냉각을 맡으며, 절연 내력과 인화점은 높고 점도와 응고점은 낮아야 한다","높을 것: 절연, 인화점. 낮을 것: 점도, 응고점."],
+["콘서베이터","변압기 위쪽에 둔 기름통으로, 기름과 공기의 접촉을 줄여 열화를 막는다","conserve = 보존하다."],
+["부흐홀츠 계전기","변압기 본체와 콘서베이터 사이에 설치해 내부 고장 때 생기는 가스나 기름 흐름을 검출한다","위치를 묻는 문제 단골: '본체와 콘서베이터 사이'."],
+["비율 차동 계전기","1차와 2차 전류 차의 비율로 동작해 변압기·발전기의 내부 고장을 보호한다","차동 = 들어온 전류와 나간 전류의 차이."],
+["철손","부하와 관계없이 생기는 고정손으로, 히스테리시스손과 와류손의 합이다","규소 강판 → 히스테리시스손 감소, 성층 → 와류손 감소."],
+["동손","권선의 저항 때문에 생기며 부하 전류의 제곱에 비례하는 손실이다","부하가 1/2이면 1/4로 준다."],
+["변압기의 최대 효율 조건","고정손과 부하손이 같을 때이다","철손 = 동손. 만나는 지점이 최고 효율."],
+["무부하 시험","2차를 개방하고 철손, 여자 전류, 여자 어드미턴스를 구한다","무부하 = 철손."],
+["단락 시험","2차를 단락하고 동손(임피던스 와트), 임피던스 전압, 전압 변동률을 구한다","단락 = 동손."],
+["V-V 결선","Δ-Δ 운전 중 한 대가 고장 나도 남은 두 대로 3상을 공급하는 방법이다","이용률 86.6%, 출력비 57.7%."],
+["Δ-Y 결선","발전소처럼 전압을 높이는 승압용으로 쓰며 1차와 2차 사이에 30° 위상차가 생긴다","Y가 뒤에 있으면 승압, 앞에 있으면(Y-Δ) 강압."],
+["스코트 결선(T결선)","3상 전원에서 2상 전력을 얻는 결선이다","전기 철도에 쓴다. '3→2 스코트'."],
+["계기용 변압기(PT)","고전압을 낮은 전압으로 바꿔 전압계나 계전기에 공급하며, 2차 정격은 110 V이다","PT 2차는 단락 금지."],
+["계기용 변류기(CT)","대전류를 작은 전류로 바꿔 전류계나 계전기에 공급하며, 2차 정격은 5 A이다","CT 2차는 개방 금지! 전류계를 뺄 땐 먼저 단락."],
+["단권 변압기","1차 권선과 2차 권선의 일부를 공통으로 쓰는 변압기이다","단권 = 권선 하나. 승압기, 기동 보상기."]
+],
+"유도기":[
+["동기 속도","회전 자기장의 속도로, 주파수에 비례하고 극수에 반비례한다","Ns = 120f/p. 60 Hz 4극 = 1800 rpm."],
+["슬립","회전 자기장의 속도와 회전자 속도의 차이를 회전 자기장의 속도로 나눈 비율이다","정지 = 1, 동기 속도로 돌면 = 0. 전동기는 0 < s < 1."],
+["농형 유도 전동기","회전자 구조가 간단하고 튼튼하지만 기동 토크가 작고 속도 조절이 어렵다","농(籠) = 새장·바구니 모양 회전자."],
+["권선형 유도 전동기","회전자에 외부 저항을 연결해 기동 전류를 줄이고 기동 토크를 키울 수 있다","2차 저항 기동, 비례 추이 → 모두 권선형."],
+["전전압 기동","별도의 장치 없이 정격 전압을 그대로 가하며, 5 kW 이하 소형에 쓴다","직입 기동과 같은 말."],
+["Y-Δ 기동","고정자 권선 접속을 바꿔 기동 전류와 기동 토크를 1/3로 줄이며, 5~15 kW 정도에 쓴다","전류도 1/3, 토크도 1/3. 상전압은 1/√3."],
+["기동 보상기법","단권 변압기로 전압을 낮춰 기동하며, 15 kW 이상의 대용량에 쓴다","순서: 5 이하 직입 → 5~15 Y-Δ → 15 이상 보상기."],
+["비례 추이","2차 저항을 바꾸면 최대 토크의 크기는 그대로인 채 최대 토크가 생기는 슬립만 이동한다","권선형에서만. 최대 토크 '크기'는 불변."],
+["반발 기동형","단상 유도 전동기 중 기동 토크가 가장 크다","토크 순서: 반발 기동 > 콘덴서 기동 > 분상 기동 > 셰이딩 코일."],
+["콘덴서 기동형","단상 유도 전동기 중 역률이 좋아 선풍기, 세탁기 같은 가전에 많이 쓴다","콘덴서 → 역률 좋음."],
+["셰이딩 코일형","단상 유도 전동기 중 구조가 간단하지만 기동 토크가 가장 작고 회전 방향을 바꿀 수 없다","꼴찌 토크, 역회전 불가."],
+["3상 유도 전동기의 역회전","전원 3선 중 임의의 2선을 바꿔 접속한다","세 선을 다 바꾸면 제자리. 딱 두 선만."],
+["원선도","무부하 시험, 구속 시험, 권선 저항 측정으로 그려 전동기 특성을 구한다","'무구저'."]
+],
+"동기기":[
+["동기 조상기","무부하로 운전하는 동기 전동기로, 계통의 역률과 전압을 조정한다","과여자 = 콘덴서 역할, 부족여자 = 리액터 역할."],
+["과여자","동기 전동기의 여자 전류를 늘려 앞선 전류가 흐르게 하며 콘덴서처럼 작용한다","'과콘진(진상)'."],
+["부족여자","동기 전동기의 여자 전류를 줄여 뒤진 전류가 흐르게 하며 리액터처럼 작용한다","'부리지(지상)'."],
+["분포권","매극 매상의 도체를 여러 슬롯에 나눠 감아 파형을 좋게 하고 누설 리액턴스를 줄인다","분포 = 여러 곳에 나누기. 집중권의 반대."],
+["단절권","코일 간격을 극 간격보다 짧게 감아 고조파를 없애고 구리를 절약한다","단(短) = 짧다."],
+["난조","부하가 급변할 때 회전자가 동기 속도를 중심으로 진동하는 현상이다","난조 방지 = 제동 권선."],
+["제동 권선","자극 면에 설치해 난조를 막고 동기 전동기의 기동에도 이용한다","난조 → 제동 권선 (짝으로 외우기)."],
+["동기 발전기의 병렬 운전 조건","기전력의 크기, 위상, 주파수, 파형이 같아야 한다","'크위주파'. 용량과 전류는 달라도 된다."],
+["무효 순환 전류","병렬 운전 중인 발전기의 기전력 크기가 다를 때 흐른다","크기 차이 → 무효, 위상 차이 → 유효(동기화 전류)."],
+["동기화 전류","병렬 운전 중인 발전기의 기전력 위상이 다를 때 흐르는 유효 전류이다","위상을 다시 맞춰 주는(동기화) 전류."],
+["단락비","정격 전압을 만드는 데 필요한 여자 전류를 정격 단락 전류를 흘리는 데 필요한 여자 전류로 나눈 값이다","크면 → 전압 변동률 작고 안정적, 대신 크고 비싸다(철기계)."],
+["돌극형 회전자","극수가 많고 저속인 수차 발전기에 쓴다","수차 = 물 = 느림 = 돌극."],
+["비돌극형(원통형) 회전자","극수가 2극 또는 4극이고 고속인 터빈 발전기에 쓴다","터빈 = 증기 = 빠름 = 매끈한 원통."],
+["감자 작용","동기 발전기에 90° 뒤진 전기자 전류가 흘러 주자속이 줄어드는 전기자 반작용이다","발전기: 뒤지면 감자, 앞서면 증자, 동상이면 교차. 전동기는 반대."]
+],
+"전력전자":[
+["제너 다이오드","역방향 항복 전압이 일정한 성질을 이용해 전압을 일정하게 유지하는 정전압 회로에 쓴다","제너 = 정전압."],
+["SCR","게이트 신호로 켜는 단방향 3단자 소자로, 위상 제어와 정류에 쓴다","애노드, 캐소드, 게이트. 한 방향만."],
+["TRIAC","SCR 두 개를 역병렬로 접속한 것과 같은 양방향 3단자 소자이다","TRI(3단자) + AC(교류, 양방향)."],
+["DIAC","양방향 2단자 소자로, 트리거 펄스를 만드는 데 쓴다","DI(2단자) + AC(양방향)."],
+["GTO","게이트에 역방향 전류를 흘려 스스로 턴오프할 수 있는 사이리스터이다","Gate Turn-Off 글자 그대로."],
+["IGBT","MOSFET의 빠른 전압 구동과 트랜지스터의 큰 전류 능력을 합친 스위칭 소자이다","인버터의 단골 소자."],
+["인버터","직류를 교류로 변환하는 장치이다","역변환. 태양광 발전에 필수."],
+["컨버터(순변환 장치)","교류를 직류로 변환하는 정류 장치이다","인버터의 반대."],
+["초퍼","직류를 크기가 다른 직류로 변환하는 장치이다","chop = 잘게 썰다. 직류를 썰어서 전압 조절."],
+["사이클로 컨버터","교류를 주파수가 다른 교류로 직접 변환하는 장치이다","사이클(주파수)을 바꾼다."],
+["N형 반도체","4가 원소에 5가 원소(인, 비소, 안티몬)를 넣어 다수 반송자가 전자인 반도체이다","Negative = 전자. 불순물은 도너."],
+["P형 반도체","4가 원소에 3가 원소(붕소, 갈륨, 인듐)를 넣어 다수 반송자가 정공인 반도체이다","Positive = 정공. 불순물은 억셉터."],
+["평활 회로","정류된 맥류를 콘덴서 등으로 매끄러운 직류에 가깝게 만든다","평활 = 평평하고 매끄럽게."],
+["환류 다이오드","유도성 부하의 전류가 끊길 때 전류가 흐를 길을 만들어 소자를 보호한다","프리휠링 다이오드. 돌아갈(환류) 길."]
+],
+"전선·공구":[
+["NR 전선","450/750 V 일반용 단심 비닐 절연 전선이다","옥내 배선에 가장 흔한 전선."],
+["OW 전선","옥외용 비닐 절연 전선이다","OutWard(옥외)."],
+["DV 전선","인입용 비닐 절연 전선이다","Drop(내려오는) Vinyl → 전주에서 집으로."],
+["CV 케이블","가교 폴리에틸렌 절연 비닐 시스 케이블이다","C = 가교 폴리에틸렌, V = 비닐."],
+["와이어 스트리퍼","전선의 절연 피복을 자동으로 벗기는 공구이다","strip = 벗기다."],
+["오스터","금속관 끝에 나사를 내는 공구이다","나사산 = 오스터. 순서: 자르기 → 리머 → 오스터."],
+["리머","금속관을 자른 뒤 관 안쪽의 날카로운 부분을 다듬는 공구이다","전선 피복이 긁히지 않게 '안쪽 다듬기'."],
+["벤더(히키)","금속관을 구부리는 공구이다","bend = 구부리다."],
+["클리퍼","펜치로 자르기 힘든 굵은 전선이나 케이블을 절단하는 공구이다","굵은 전선용 큰 가위."],
+["녹아웃 펀치","배전반이나 분전반의 금속 캐비닛에 구멍을 뚫는 공구이다","knock out = 구멍을 쳐내기. 홀소도 같은 용도."],
+["프레셔 툴","압착 단자나 슬리브를 전선에 눌러 붙이는 공구이다","pressure = 압력."],
+["와이어 게이지","전선의 굵기를 측정하는 공구이다","둥근 판 가장자리 홈에 전선을 끼워 본다."],
+["트위스트 접속","6 mm² 이하의 가는 단선을 서로 꼬아 직선으로 접속하는 방법이다","가는 단선 = 트위스트, 굵은 단선 = 브리타니아."],
+["브리타니아 접속","10 mm² 이상의 굵은 단선을 조인트선으로 감아 접속하는 방법이다","굵어서 못 꼬니까 다른 선으로 감는다."],
+["와이어 커넥터","박스 안에서 쥐꼬리 접속을 한 뒤 끼워 쓰며, 납땜과 테이프 감기가 필요 없다","돌려 끼우는 뾰족한 모자."],
+["절연 저항계(메거)","전로와 대지 사이, 전선 상호 간의 절연 상태를 MΩ 단위로 측정한다","메거 = 메가옴(MΩ)."],
+["접지 저항계(어스 테스터)","접지극과 대지 사이의 저항을 측정하는 계기이다","콜라우시 브리지로도 잴 수 있다."],
+["훅온미터(클램프미터)","전선을 끊지 않고 집게에 끼워 전류를 측정한다","집게로 '걸어서(hook on)' 측정."],
+["리노 테이프","점착성은 없지만 절연성, 내온성, 내유성이 좋아 연피 케이블 접속에 쓴다","'연피 케이블'이 나오면 리노."]
+],
+"배선공사":[
+["합성수지관 공사","절연성과 내부식성이 좋고 가볍지만, 열과 기계적 충격에 약하다","플라스틱의 장단점 그대로."],
+["금속관 공사","기계적 강도가 커서 폭발 위험이 있는 장소를 포함해 거의 모든 곳에 시설할 수 있다","특수 장소 문제의 만능 답: 금속관과 케이블."],
+["후강 전선관","두꺼운 금속관으로, 안지름에 가까운 짝수로 호칭을 정한다","후(厚) = 두껍다. '후안짝, 박밖홀'."],
+["박강 전선관","얇은 금속관으로, 바깥지름에 가까운 홀수로 호칭을 정한다","박(薄) = 얇다. 밖(바깥)지름, 홀수."],
+["로크너트","금속관을 박스에 고정할 때 박스 안팎에서 조이는 부품이다","lock = 잠그다."],
+["절연 부싱","금속관 끝에 끼워 전선 피복이 손상되지 않게 보호하는 부품이다","관 끝 = 부싱."],
+["링 리듀서","박스의 녹아웃 지름이 금속관보다 클 때 틈을 메우는 부품이다","reduce = 줄이다. 큰 구멍을 줄여 준다."],
+["유니언 커플링","금속관을 서로 이을 때 양쪽 관을 모두 돌릴 수 없는 경우에 쓴다","'돌릴 수 없는' → 유니언."],
+["노멀 벤드","매입 배관에서 직각으로 굽는 곳에 쓰는 구부러진 관 부품이다","매입 = 노멀 벤드, 노출 = 유니버설 엘보."],
+["유니버설 엘보","노출 배관 공사에서 관을 직각으로 굽히는 곳에 쓴다","노출 = 엘보. T형, LL형, LB형."],
+["엔트런스 캡","저압 가공 인입선의 인입구에서 관 끝에 달아 빗물이 들어오지 않게 한다","entrance = 입구. 우산 역할."],
+["콤비네이션 커플링","가요 전선관과 금속관처럼 종류가 다른 관을 연결한다","combination = 섞기. 다른 종류끼리."],
+["스플릿 커플링","가요 전선관끼리 서로 연결한다","같은 가요관끼리."],
+["플러그인 버스덕트","도중에 부하를 접속할 수 있도록 꽂음 구멍을 만든 버스덕트이다","plug in = 꽂다."],
+["피더 버스덕트","도중에 부하를 접속하지 않는 구조의 버스덕트이다","간선을 곧장 보내기만 한다."],
+["애자 공사","절연성, 난연성, 내수성이 있는 지지물에 전선을 고정해 시설하는 노출 공사이다","애자의 3성질: '절난내'."],
+["라이팅덕트 공사","조명 기구를 원하는 위치에 달 수 있도록 천장에 레일 모양 통로를 설치한다","카페 천장의 조명 레일. 지지점 간격 2 m 이하."]
+],
+"접지·보호":[
+["TN-S 계통","계통 전체에서 중성선(N)과 보호도체(PE)를 따로 분리해 배선한다","S = Separate(분리)."],
+["TN-C 계통","계통 전체에서 중성선과 보호도체의 기능을 하나의 PEN 도체로 겸한다","C = Combined(결합)."],
+["TT 계통","전원의 한 점을 직접 접지하고, 설비의 노출 도전부는 전원과 별개의 접지극에 접지한다","첫 글자 = 전원, 둘째 글자 = 설비. 둘 다 Terra(땅)에 따로."],
+["IT 계통","전원을 대지에서 절연하거나 높은 임피던스로 접지하고, 노출 도전부는 접지한다","I = Isolation(절연). 병원처럼 정전이 안 되는 곳."],
+["보호등전위본딩","도전성 부분을 서로 연결해 전위차를 없애 감전을 막는다","등전위 = 같은 전위. 전위차가 없으면 전류도 없다."],
+["누전차단기(ELB)","지락 전류를 영상 변류기로 검출해 회로를 자동으로 끊어 감전과 화재를 막는다","빨간·초록 시험 버튼이 있는 차단기."],
+["배선차단기(MCCB)","과부하와 단락 전류를 자동으로 끊어 전선을 보호하며, 퓨즈와 달리 다시 쓸 수 있다","과부하 + 단락. 누전은 못 막는다."],
+["피뢰기(LA)","낙뢰나 개폐로 생긴 이상 전압을 대지로 방전하고 속류를 차단해 기기를 보호한다","Lightning Arrester."],
+["단로기(DS)","부하 전류를 끊는 능력이 없어 무부하 상태에서 회로를 분리할 때 쓴다","끊을 때 차단기 먼저, 넣을 때 단로기 먼저."],
+["전력 퓨즈(PF)","고압 회로에서 주로 단락 전류를 차단하며, 한 번 녹으면 다시 쓸 수 없다","Power Fuse = 단락 보호."],
+["진공 차단기(VCB)","진공 중에서 아크를 소멸시키는 차단기이다","Vacuum. 화재 위험이 적고 소형."],
+["가스 차단기(GCB)","SF₆ 가스로 아크를 소멸시키는 차단기이다","SF₆ = 무색, 무취, 무독, 불연."],
+["기중 차단기(ACB)","대기 중에서 아크를 소멸시키며 주로 저압용으로 쓰는 차단기이다","Air. 시험에서 '저압용'이면 ACB."],
+["과전류 계전기(OCR)","전류가 설정값 이상이 되면 동작한다","Over Current Relay."],
+["부족 전압 계전기(UVR)","전압이 설정값 이하로 떨어지면 동작한다","Under Voltage Relay. 정전 검출."],
+["영상 변류기(ZCT)","지락 사고 때 생기는 영상 전류를 검출한다","Zero. 지락 계전기(GR)와 짝."],
+["서지 보호 장치(SPD)","저압 설비에서 순간적인 과전압을 제한하고 서지 전류를 흘려보내 기기를 보호한다","Surge Protective Device. 저압판 피뢰기."]
+],
+"전선로·배전":[
+["가공 인입선","가공 전선로의 지지물에서 다른 지지물을 거치지 않고 수용 장소의 붙임점에 이르는 전선이다","전주 → 우리 집으로 바로."],
+["이웃 연결 인입선(연접 인입선)","한 수용 장소의 인입선에서 갈라져 지지물을 거치지 않고 다른 수용 장소로 이르는 전선이다","우리 집 → 옆집. 저압만 가능, 100 m, 5 m 도로, 옥내 통과 금지."],
+["지지선(지선)","전주가 기울지 않게 불평형 하중을 나눠 받으며, 철탑에는 쓰지 않는다","철탑은 스스로 버텨야 하므로 지지선 금지."],
+["구형 애자(지선 애자)","지지선 중간에 넣어 감전을 막는 애자이다","지선 애자 = 옥애자 = 구형 애자."],
+["현수 애자","여러 개를 연결해 전압에 맞게 쓰며 전선을 매달거나 당겨 고정하는 애자이다","현수 = 매달다. 인류 개소에도 사용."],
+["완금","전주에 가로로 설치해 전선을 지지하는 철제 부품이다","전주의 '팔'."],
+["암 타이","완금이 상하로 움직이지 않게 받쳐 주는 부품이다","arm(팔) + tie(묶기)."],
+["래크","저압 가공 전선을 전주에 수직으로 배선할 때 쓰는 부품이다","rack = 선반. 저압 수직 배선."],
+["컷아웃 스위치(COS)","주상 변압기의 1차 측에 설치해 변압기를 보호하고 개폐한다","1차 = COS, 2차 = 캐치홀더."],
+["캐치홀더","주상 변압기의 2차 측에 설치해 저압 측을 보호하는 퓨즈이다","'원컷투캐'."],
+["와이어 통","활선 작업 때 전선을 작업권 밖으로 밀어내는 절연봉이다","전선을 '통째로' 밀어낸다."],
+["데드 엔드 커버","활선 작업자가 현수 애자나 데드 엔드 클램프에 닿지 않게 덮는 절연 덮개이다","끝부분(dead end)을 덮는다."],
+["전력용 콘덴서","부하와 병렬로 접속해 뒤진 역률을 개선한다","전동기 = 코일 → 콘덴서로 상쇄."],
+["방전 코일","전력용 콘덴서를 전로에서 분리했을 때 남은 전하를 방전시켜 감전을 막는다","남은(잔류) 전하 = 방전 코일."],
+["직렬 리액터","전력용 콘덴서와 직렬로 연결해 제5고조파를 없애고 파형을 개선한다","제5고조파 = 직렬 리액터, 제3고조파 = Δ결선."],
+["수용률","설비 용량의 합에 대한 최대 수용 전력의 비율이다","다 갖고 있어도 한꺼번에 다 켜지는 않는다. 보통 1 이하."],
+["부하율","일정 기간의 최대 수용 전력에 대한 평균 수용 전력의 비율이다","평균/최대. 높을수록 설비를 고르게 쓴다."],
+["부등률","각 부하의 최대 수용 전력의 합을 합성 최대 수용 전력으로 나눈 값으로, 1 이상이다","혼자만 1보다 큰 값."]
+],
+"특수장소·조명":[
+["폭연성 분진이 있는 장소","금속관 공사나 케이블 공사(캡타이어 케이블 제외)만 가능하며, 관의 나사는 5산 이상 조인다","'폭연 = 금케'. 합성수지관은 안 된다."],
+["가연성 분진이 있는 장소","합성수지관, 금속관, 케이블 공사를 할 수 있으며, 소맥분이나 전분이 날리는 곳이 여기에 속한다","밀가루 공장. '합금케'."],
+["화약류 저장소","조명용 전기설비만 허용되고 전로의 대지 전압은 300 V 이하이며, 개폐기와 과전류 차단기는 바깥에 둔다","불꽃이 나는 개폐기는 무조건 밖으로."],
+["광속","광원에서 나오는 빛의 양으로, 단위는 루멘(lm)이다","빛의 '총량'."],
+["광도","광원에서 어떤 방향으로 나가는 빛의 세기로, 단위는 칸델라(cd)이다","candela = candle(촛불)의 세기."],
+["조도","빛을 받는 면의 밝기로, 단위는 럭스(lx)이다","책상 '위'의 밝기. 거리의 제곱에 반비례."],
+["휘도","광원이나 물체 표면의 눈부심 정도로, 단위는 니트(cd/m²)이다","휘황찬란 = 눈부심."],
+["직접 조명","빛의 90~100%를 아래로 비춰 효율이 높지만 그림자가 진다","공장처럼 밝기가 중요한 곳."],
+["간접 조명","빛의 90~100%를 천장이나 벽에 반사시켜 눈부심과 그림자가 적지만 효율이 낮다","호텔 로비처럼 은은하게."],
+["전반 조명","작업 면 전체를 균일하게 비추는 방식으로, 공장이나 교실에 쓴다","전체를 골고루."],
+["국부 조명","필요한 곳만 밝게 비추는 방식이다","스탠드 하나 켜기."],
+["3로 스위치","두 곳에서 한 등을 켜고 끌 때 두 개를 쓴다","계단 위아래. 세 곳이면 4로 스위치 하나 추가."],
+["감광 보상률","램프 노화와 먼지로 어두워질 것을 미리 고려해 곱하는 1보다 큰 여유 계수이다","유지율의 역수."]
+]};
+// ===== 수치·성질 문제: [문제, 정답, 오답×3, 해설] =====
+const MD={
+"정전기·콘덴서":[
+["진공의 유전율 ε₀의 값은?","8.855×10⁻¹² F/m",["4π×10⁻⁷ F/m","9×10⁹ F/m","1.602×10⁻¹⁹ F/m"],"4π×10⁻⁷ H/m는 진공의 '투자율' μ₀이다."],
+["전자 한 개의 전하량(크기)은?","1.602×10⁻¹⁹ C",["9.109×10⁻³¹ C","8.855×10⁻¹² C","6.33×10⁴ C"],"9.109×10⁻³¹은 전자의 질량(kg)이다."],
+["같은 콘덴서 n개를 병렬 접속한 용량은 직렬 접속한 용량의 몇 배인가?","n²배",["n배","1/n배","1/n²배"],"병렬 nC ÷ 직렬 C/n = n²."],
+["평행판 콘덴서의 정전용량을 키우는 방법은?","극판 간격을 좁힌다",["극판 간격을 넓힌다","극판 면적을 줄인다","유전율이 작은 물질을 넣는다"],"C = εA/d. 면적과 유전율은 크게, 간격은 좁게."]],
+"자기·전자유도":[
+["진공의 투자율 μ₀의 값은?","4π×10⁻⁷ H/m",["8.855×10⁻¹² H/m","9×10⁹ H/m","6.33×10⁴ H/m"],"8.855×10⁻¹² F/m는 진공의 유전율이다."],
+["평행한 두 도체에 같은 방향으로 전류가 흐를 때 작용하는 힘은?","흡인력(끌어당김)",["반발력(밀어냄)","회전력","힘이 작용하지 않음"],"전류는 같은 방향이면 끌고, 반대 방향이면 민다. 전하와 반대로 외우기."],
+["코일의 감은 수를 2배로 하면 자체 인덕턴스는 몇 배가 되는가?","4배",["2배","8배","1/2배"],"L = μAN²/l → 감은 수의 제곱에 비례."],
+["자속 밀도의 단위로 옳은 것은?","Wb/m² (T)",["AT/m","AT/Wb","H/m"],"AT/m은 자기장의 세기, AT/Wb는 자기 저항, H/m는 투자율."],
+["두 코일을 같은 방향(가동 접속)으로 직렬 연결한 합성 인덕턴스는?","L₁ + L₂ + 2M",["L₁ + L₂ - 2M","L₁ + L₂ + M","L₁ + L₂"],"가동은 +2M, 차동은 -2M."]],
+"직류회로":[
+["같은 저항 n개를 직렬 접속한 저항은 병렬 접속한 저항의 몇 배인가?","n²배",["n배","1/n배","1/n²배"],"직렬 nR ÷ 병렬 R/n = n²."],
+["부피를 일정하게 유지하고 도선의 길이를 2배로 늘이면 저항은 몇 배가 되는가?","4배",["2배","8배","1/2배"],"길이 2배, 단면적 1/2배 → R = ρl/A = 4배."],
+["1 kWh는 몇 J인가?","3.6×10⁶ J",["3.6×10³ J","860 J","1,000 J"],"1,000 W × 3,600초."],
+["1 kWh를 열량으로 바꾸면 약 몇 kcal인가?","860 kcal",["746 kcal","240 kcal","3,600 kcal"],"3.6×10⁶ J × 0.24 = 약 860 kcal. 746은 1마력의 W 값."],
+["일반적으로 온도가 올라가면 금속 도체의 저항은 어떻게 되는가?","증가한다",["감소한다","변하지 않는다","0이 된다"],"금속은 정(+)온도 계수. 반도체·전해질은 온도가 오르면 감소."]],
+"교류회로":[
+["RLC 직렬 회로의 공진 조건은?","ωL = 1/(ωC)",["ωL = ωC","R = ωL","ω²L = C"],"XL = XC → 임피던스는 R만 남는다."],
+["3상 교류에서 각 상 사이의 위상차는?","120° (2π/3 rad)",["60° (π/3 rad)","90° (π/2 rad)","180° (π rad)"],"360° ÷ 3상."],
+["평형 3상에서 같은 저항 3개를 Δ결선에서 등가 Y결선으로 바꾸면 한 상의 저항은?","1/3배",["3배","1/√3배","√3배"],"Δ → Y는 1/3배, Y → Δ는 3배."],
+["콘덴서만 있는 교류 회로에서 전류의 위상은?","전압보다 90° 앞선다",["전압보다 90° 뒤진다","전압과 같다","전압보다 180° 뒤진다"],"C는 앞선 전류(진상), L은 뒤진 전류(지상)."],
+["우리나라 상용 주파수 60 Hz의 주기는 약 몇 초인가?","0.0167초",["0.06초","0.6초","0.00167초"],"T = 1/f = 1/60."]],
+"전열·전기화학":[
+["납축전지 1셀의 공칭 전압은?","2.0 V",["1.2 V","1.5 V","3.7 V"],"알칼리 축전지는 1.2 V."],
+["축전지 용량을 나타내는 단위는?","Ah",["Wh/m","VA","Var"],"용량 = 방전 전류 × 시간."],
+["열전대 온도계가 이용하는 현상은?","제베크 효과",["펠티에 효과","톰슨 효과","줄 효과"],"온도차 → 기전력 = 제베크."],
+["기전력과 내부 저항이 같은 전지 n개를 병렬로 접속하면 기전력은?","1개일 때와 같다",["n배가 된다","1/n배가 된다","n²배가 된다"],"병렬은 전압 그대로, 용량만 n배. 직렬은 전압 n배."]],
+"직류기":[
+["직류기 전기자 철심을 규소 강판으로 성층하는 가장 큰 이유는?","철손을 줄이기 위해",["동손을 줄이기 위해","기계손을 줄이기 위해","풍손을 줄이기 위해"],"규소 → 히스테리시스손, 성층 → 와류손 감소."],
+["직류 분권 전동기의 계자 저항을 크게 하면 회전 속도는?","증가한다",["감소한다","변하지 않는다","정지한다"],"계자 저항↑ → 계자 전류↓ → 자속↓ → 속도↑."],
+["직류 전동기의 속도 제어법이 아닌 것은?","주파수 제어법",["전압 제어법","계자 제어법","저항 제어법"],"직류에는 주파수가 없다."],
+["직류 직권 전동기의 토크는 부하 전류와 어떤 관계인가(자기 포화 전)?","전류의 제곱에 비례한다",["전류에 비례한다","전류에 반비례한다","전류와 관계없다"],"직권 T ∝ I², 분권 T ∝ I."]],
+"변압기":[
+["V결선한 변압기의 이용률은 약 몇 %인가?","86.6%",["57.7%","66.7%","100%"],"이용률 √3/2 = 86.6%, Δ결선 대비 출력비 1/√3 = 57.7%."],
+["절연물 B종의 최고 허용 온도는?","130 ℃",["105 ℃","120 ℃","155 ℃"],"Y 90, A 105, E 120, B 130, F 155, H 180."],
+["운전 중인 변류기(CT)의 2차 측 전류계를 교체할 때 먼저 해야 할 일은?","2차 측을 단락한다",["2차 측을 개방한다","1차 측을 단락한다","아무 조치도 필요 없다"],"개방하면 2차에 고전압이 생겨 소손 위험."],
+["3상 변압기의 병렬 운전이 불가능한 결선 조합은?","Δ-Δ와 Δ-Y",["Δ-Δ와 Y-Y","Δ-Y와 Δ-Y","Y-Y와 Y-Y"],"Δ와 Y의 개수를 세어 홀수면 불가(위상차 30°)."],
+["변압기의 부하가 정격의 1/2이 되면 동손은 전부하 때의 몇 배가 되는가?","1/4배",["1/2배","2배","변하지 않음"],"동손은 부하율의 제곱에 비례. 철손은 그대로."]],
+"유도기":[
+["유도 전동기의 토크는 공급 전압과 어떤 관계인가?","전압의 제곱에 비례한다",["전압에 비례한다","전압에 반비례한다","전압과 관계없다"],"전압이 80%면 토크는 64%."],
+["Y-Δ 기동 시 기동 전류는 전전압 기동의 몇 배인가?","1/3배",["1/√3배","√3배","3배"],"기동 토크도 1/3배."],
+["유도 전동기가 정지해 있을 때의 슬립은?","1",["0","0.5","-1"],"N = 0 → s = (Ns - 0)/Ns = 1."],
+["단상 유도 전동기를 기동 토크가 큰 순서로 늘어놓은 것은?","반발 기동형 > 콘덴서 기동형 > 분상 기동형 > 셰이딩 코일형",["콘덴서 기동형 > 반발 기동형 > 셰이딩 코일형 > 분상 기동형","셰이딩 코일형 > 분상 기동형 > 콘덴서 기동형 > 반발 기동형","분상 기동형 > 반발 기동형 > 콘덴서 기동형 > 셰이딩 코일형"],"'반콘분셰'."],
+["인버터로 유도 전동기의 속도를 조절하는 방법은?","주파수 제어",["2차 저항 제어","극수 변환","2차 여자 제어"],"Ns = 120f/p에서 f를 바꾼다."]],
+"동기기":[
+["60 Hz 동기 발전기가 낼 수 있는 최고 회전수는?","3,600 rpm",["1,800 rpm","1,200 rpm","7,200 rpm"],"최소 극수 2극: 120×60/2."],
+["동기 발전기의 병렬 운전에 필요하지 않은 조건은?","기전력의 용량이 같을 것",["기전력의 크기가 같을 것","기전력의 위상이 같을 것","기전력의 주파수가 같을 것"],"'크위주파'에 용량은 없다."],
+["동기 발전기에 부하와 동상인 전기자 전류가 흐를 때의 전기자 반작용은?","교차 자화 작용",["감자 작용","증자 작용","자기 여자 작용"],"R 부하 = 교차, L 부하 = 감자, C 부하 = 증자."],
+["동기 전동기의 특징으로 옳은 것은?","역률을 조정할 수 있다",["기동 토크가 매우 크다","속도 조절이 쉽다","여자용 직류 전원이 필요 없다"],"장점: 속도 일정, 역률 조정. 단점: 기동이 어렵고 직류 여자가 필요."]],
+"전력전자":[
+["단상 전파 정류의 직류 평균 전압은 교류 실효값 V의 몇 배인가?","0.9배",["0.45배","1.17배","1.35배"],"단상 반파 0.45, 단상 전파 0.9, 3상 반파 1.17, 3상 전파 1.35."],
+["3상 전파 정류의 직류 평균 전압은 교류 선간 전압 실효값의 약 몇 배인가?","1.35배",["0.45배","0.9배","1.17배"],"반파 1.17은 상전압 기준."],
+["60 Hz 전원을 3상 전파 정류했을 때 맥동 주파수는?","360 Hz",["60 Hz","120 Hz","180 Hz"],"단상 반파 60, 단상 전파 120, 3상 반파 180, 3상 전파 360."],
+["다음 중 양방향으로 전류를 흘릴 수 있는 소자는?","TRIAC",["SCR","GTO","다이오드"],"이름에 AC가 들어가면 양방향."],
+["전원 전압이 일정할 때 다이오드를 과전압에서 보호하려면?","다이오드를 직렬로 추가한다",["다이오드를 병렬로 추가한다","저항을 병렬로 추가한다","콘덴서를 직렬로 추가한다"],"과전압 → 직렬(전압을 나눔), 과전류 → 병렬(전류를 나눔)."]],
+"전선·공구":[
+["전선을 접속할 때 접속 부분의 전선 세기는 몇 % 이상 감소시키지 않아야 하는가?","20%",["10%","30%","50%"],"바꿔 말하면 80% 이상 유지."],
+["옥내에서 전선을 병렬로 쓸 때 구리 전선의 최소 굵기는?","50 mm²",["16 mm²","35 mm²","70 mm²"],"구리 50, 알루미늄 70 mm² 이상."],
+["KEC에서 L1, L2, L3상 전선의 색을 순서대로 나열한 것은?","갈색, 흑색, 회색",["흑색, 적색, 청색","적색, 흑색, 청색","갈색, 청색, 회색"],"'갈흑회'. 중성선 N은 청색."],
+["KEC에서 보호도체의 색은?","녹색-노란색",["청색","녹색","회색"],"중성선은 청색, 보호도체는 녹색-노란색 줄무늬."],
+["저압 옥내 배선에 쓰는 연동선의 최소 굵기는(일반적인 경우)?","2.5 mm²",["1.5 mm²","4 mm²","6 mm²"],"전광 표시·제어 회로는 예외로 1.5 mm²까지 가능."]],
+"배선공사":[
+["합성수지관 공사에서 관의 지지점 간 거리는 몇 m 이하인가?","1.5 m",["1 m","2 m","3 m"],"합성수지관 1.5 / 케이블·라이팅덕트 2 / 금속덕트·버스덕트 3."],
+["합성수지관을 접착제 없이 삽입할 때 삽입 깊이는 바깥지름의 몇 배 이상인가?","1.2배",["0.8배","1.5배","2배"],"접착제를 쓰면 0.8배."],
+["금속관을 콘크리트에 매입할 때 관의 두께는 몇 mm 이상인가?","1.2 mm",["1.0 mm","1.5 mm","2.0 mm"],"매입 1.2, 그 밖에는 1.0. 합성수지관은 2 mm."],
+["금속관이나 합성수지관에 단선을 쓸 수 있는 최대 굵기(구리)는?","10 mm²",["6 mm²","16 mm²","25 mm²"],"이보다 굵으면 연선. 알루미늄은 16 mm²."],
+["금속덕트에 넣는 전선 단면적(피복 포함)의 합은 덕트 내부 단면적의 몇 % 이하인가?","20%",["32%","48%","50%"],"전광 표시·제어 회로만 넣으면 50%까지."],
+["애자 공사에서 전선 상호 간의 간격은 몇 m 이상인가?","0.06 m",["0.025 m","0.045 m","0.1 m"],"전선 상호 6 cm. 조영재와는 400 V 이하면 25 mm."],
+["400 V 이하 애자 공사에서 전선과 조영재의 간격은 몇 mm 이상인가?","25 mm",["45 mm","60 mm","12 mm"],"400 V 초과는 45 mm(건조한 곳은 25 mm)."],
+["케이블을 조영재의 아랫면이나 옆면에 붙일 때 지지점 간 거리는 몇 m 이하인가?","2 m",["1 m","1.5 m","3 m"],"캡타이어 케이블은 1 m."],
+["금속덕트의 지지점 간 거리는 몇 m 이하인가(일반적인 경우)?","3 m",["1.5 m","2 m","6 m"],"취급자만 출입하는 곳에 수직으로 붙이면 6 m."],
+["케이블트레이의 안전율은 얼마 이상인가?","1.5",["1.2","2.0","2.5"],"지지물 기초 2.0, 지지선 2.5와 구분."],
+["금속관을 구부릴 때 안쪽 반지름은 관 안지름의 몇 배 이상인가?","6배",["3배","4배","10배"],"너무 급하게 꺾으면 전선을 넣기 어렵다."]],
+"접지·보호":[
+["KEC에서 저압의 범위로 옳은 것은?","교류 1 kV 이하, 직류 1.5 kV 이하",["교류 600 V 이하, 직류 750 V 이하","교류 750 V 이하, 직류 600 V 이하","교류 1.5 kV 이하, 직류 1 kV 이하"],"600/750은 옛 기준이다. 고압은 저압 초과 7 kV 이하."],
+["KEC에서 특고압은 몇 kV를 초과하는 전압인가?","7 kV",["1 kV","3.3 kV","22.9 kV"],"고압은 7 kV 이하까지."],
+["사용 전압 380 V 전로의 절연 저항은 몇 MΩ 이상이어야 하는가?","1.0 MΩ",["0.1 MΩ","0.3 MΩ","0.5 MΩ"],"SELV·PELV만 0.5, 나머지 저압은 1.0 MΩ."],
+["SELV·PELV 전로의 절연 저항 기준은(DC 250 V로 시험)?","0.5 MΩ 이상",["0.2 MΩ 이상","1.0 MΩ 이상","2.0 MΩ 이상"],"특별저압은 0.5."],
+["접지극은 지표면 아래 몇 m 이상 깊이에 매설하는가(고압 이상 설비·변압기 중성점)?","0.75 m",["0.3 m","0.6 m","1.2 m"],"'75 cm'. 철주 등 금속체와는 1 m 이상 띄운다."],
+["큰 고장 전류가 흐르지 않는 저압 설비의 구리 접지도체 최소 굵기는?","6 mm²",["2.5 mm²","10 mm²","16 mm²"],"피뢰 시스템이 접속되면 구리 16 mm² 이상."],
+["접지도체에 피뢰 시스템이 접속되는 경우 구리의 최소 굵기는?","16 mm²",["6 mm²","10 mm²","50 mm²"],"철은 50 mm²."],
+["접지도체를 합성수지관 등으로 덮어야 하는 구간은?","지하 0.75 m ~ 지상 2 m",["지하 0.6 m ~ 지상 1.8 m","지하 0.3 m ~ 지상 2 m","지하 1 m ~ 지상 3 m"],"사람 손이 닿는 높이까지 보호."],
+["건축물 철골을 접지극으로 쓰려면 대지와의 전기 저항이 몇 Ω 이하여야 하는가?","2 Ω",["3 Ω","5 Ω","10 Ω"],"철골 2 Ω, 금속제 수도관 3 Ω."],
+["금속제 수도관로를 접지극으로 쓰려면 대지와의 전기 저항이 몇 Ω 이하여야 하는가?","3 Ω",["2 Ω","5 Ω","10 Ω"],"'수삼(3) 철이(2)'."],
+["욕실 등 물기가 있는 곳의 콘센트에 설치하는 인체 감전 보호용 누전차단기의 정격 감도 전류와 동작 시간은?","15 mA 이하, 0.03초 이하",["30 mA 이하, 0.03초 이하","15 mA 이하, 0.1초 이하","30 mA 이하, 0.1초 이하"],"일반은 30 mA, 물기 있는 곳은 절반인 15 mA."],
+["주택용 배선차단기(63 A 이하)가 60분 안에 동작해야 하는 전류는 정격의 몇 배인가?","1.45배",["1.13배","1.3배","2배"],"주택용: 1.13배 부동작, 1.45배 동작. 산업용: 1.05배, 1.3배."],
+["옥내에 시설하는 전동기에서 과부하 보호 장치를 생략할 수 있는 정격 출력은?","0.2 kW 이하",["0.4 kW 이하","0.75 kW 이하","1.5 kW 이하"],"아주 작은 전동기만 예외."],
+["선도체 굵기가 25 mm²일 때 같은 재질인 보호도체의 최소 굵기는(표로 선정)?","16 mm²",["10 mm²","12.5 mm²","25 mm²"],"16 이하는 같은 굵기, 16~35는 16, 35 초과는 1/2."]],
+"전선로·배전":[
+["저압 가공 인입선이 차도를 횡단할 때 노면상 높이는 몇 m 이상인가(일반적인 경우)?","5 m",["3 m","4 m","6 m"],"인입선: 차도 5, 철도 6.5, 횡단보도교 3, 그 밖 4."],
+["저압 가공 전선(인입선 제외)이 도로를 횡단할 때 지표상 높이는 몇 m 이상인가?","6 m",["4 m","5 m","6.5 m"],"인입선 5 m와 헷갈리지 않기."],
+["가공 전선이 철도를 횡단할 때 레일면상 높이는 몇 m 이상인가(저압)?","6.5 m",["5 m","6 m","5.5 m"],"철도는 인입선이든 전선로든 6.5."],
+["이웃 연결(연접) 인입선은 분기점에서 몇 m를 넘는 지역에 미치지 않아야 하는가?","100 m",["50 m","150 m","200 m"],"100 m, 폭 5 m 초과 도로 횡단 금지, 옥내 통과 금지."],
+["이웃 연결(연접) 인입선이 횡단할 수 없는 도로의 폭은?","5 m 초과",["3 m 초과","4 m 초과","10 m 초과"],"저압에서만 허용."],
+["중량물의 압력을 받을 우려가 있는 곳에 지중 전선로를 직접 매설할 때 깊이는 몇 m 이상인가?","1.0 m",["0.6 m","0.75 m","1.2 m"],"옛 기준은 1.2 m였지만 지금은 1.0 m. 그 밖의 장소는 0.6 m."],
+["지중 전선로의 시설 방식이 아닌 것은?","행거식",["직접 매설식","관로식","암거식"],"'직관암'."],
+["가공 전선로 지지물의 기초 안전율은 얼마 이상인가(일반적인 경우)?","2.0",["1.33","1.5","2.5"],"이상 시 상정 하중을 받는 철탑만 1.33."],
+["지지선(지선)의 안전율은 얼마 이상인가(일반적인 경우)?","2.5",["1.5","2.0","3.0"],"안전율 2.5, 인장 하중 4.31 kN, 소선 3가닥, 지름 2.6 mm."],
+["지지선(지선)의 허용 인장 하중 최저값은?","4.31 kN",["2.30 kN","5.26 kN","8.01 kN"],"'이오사삼일' = 2.5, 4.31."],
+["지지선(지선)에 연선을 쓸 때 소선은 몇 가닥 이상인가?","3가닥",["2가닥","5가닥","7가닥"],"지름 2.6 mm 이상 금속선."],
+["전주에 발판 볼트를 설치할 수 있는 높이는 지표상 몇 m 이상부터인가?","1.8 m",["1.2 m","1.5 m","2.5 m"],"사람이 함부로 못 오르게."],
+["저압과 고압 가공 전선을 같은 지지물에 병행 설치할 때 두 전선의 간격은 몇 m 이상인가?","0.5 m",["0.3 m","0.75 m","1.0 m"],"고압이 위, 저압이 아래. 고압이 케이블이면 0.3 m."]],
+"특수장소·조명":[
+["주택 옥내 전로의 대지 전압은 원칙적으로 몇 V 이하인가?","300 V",["150 V","250 V","400 V"],"백열전등·방전등 전로도 300 V."],
+["호텔·여관 객실 입구등은 몇 분 이내에 소등되는 타임스위치를 설치하는가?","1분",["2분","3분","5분"],"숙박업 1분, 주택·아파트 현관 3분."],
+["아파트 각 호실 현관등은 몇 분 이내에 소등되어야 하는가?","3분",["1분","2분","5분"],"'호일(1) 집삼(3)'."],
+["전기울타리용 전원 장치의 사용 전압은 몇 V 이하인가?","250 V",["150 V","300 V","400 V"],"전선은 지름 2 mm 이상 경동선."],
+["소세력 회로의 최대 사용 전압은 몇 V 이하인가?","60 V",["30 V","100 V","150 V"],"벨, 인터폰 같은 회로."],
+["무대·영사실 등 공연장의 저압 배선 사용 전압은 몇 V 이하인가?","400 V",["150 V","300 V","600 V"],"사람과 장치가 닿기 쉬운 곳."],
+["교통 신호등 제어 장치 2차 측 최대 사용 전압은 몇 V 이하인가?","300 V",["150 V","220 V","400 V"],"150 V를 넘으면 누전차단기를 설치한다."],
+["전기욕기 내장 변압기의 2차 측 사용 전압은 몇 V 이하인가?","10 V",["24 V","30 V","60 V"],"사람이 물에 들어가 있으니 아주 낮게."],
+["전격 살충기의 격자는 지표 또는 바닥에서 몇 m 이상 높이에 설치하는가(일반적인 경우)?","3.5 m",["1.8 m","2.5 m","5 m"],"자동 차단 장치가 있으면 1.8 m까지 낮출 수 있다."],
+["전등 하나를 세 곳에서 켜고 끄려면 필요한 스위치는?","3로 스위치 2개, 4로 스위치 1개",["3로 스위치 3개","3로 스위치 1개, 4로 스위치 2개","4로 스위치 3개"],"양 끝은 3로, 중간은 4로."],
+["점멸기는 전로의 어느 쪽에 시설하는가?","전압 측(비접지 측) 전선",["접지 측 전선","중성선","보호도체"],"중성선 쪽을 끊으면 꺼져도 전압이 남아 감전 위험."]]
+};
+// ===== 계산 문제: 숫자는 매번 바뀜 =====
+// v: 변수(키,이름,단위), p: 문제에 쓰는 값 묶음, f: 답, s: 대입 과정, w: 흔한 오답
+const R=x=>{ if(!isFinite(x)) return "계산 불가"; const a=Math.abs(x); const y=a>=100?Number(x.toFixed(1)):a>=1?Number(x.toFixed(2)):Number(x.toPrecision(3)); const t=y.toString(); return t.includes("e")?y.toExponential().replace("e","×10^"):y.toLocaleString("ko-KR",{maximumFractionDigits:9}); };
+const S3=Math.sqrt(3), S2=Math.SQRT2;
+const C=[
+{n:"병렬 합성 저항",c:"직류회로",fm:"R = R₁R₂ / (R₁ + R₂)",v:[["a","R₁","Ω"],["b","R₂","Ω"]],p:[[6,3],[12,6],[20,30],[10,40],[12,4],[15,10]],u:"Ω",q:v=>`${v.a} Ω과 ${v.b} Ω 저항을 병렬로 접속했을 때 합성 저항은?`,f:v=>v.a*v.b/(v.a+v.b),s:v=>`(${v.a} × ${v.b}) / (${v.a} + ${v.b})`,w:v=>[v.a+v.b,(v.a+v.b)/2,(v.a+v.b)/(v.a*v.b)],t:"두 개일 땐 '곱 나누기 합'."},
+{n:"옴의 법칙으로 전류 구하기",c:"직류회로",fm:"I = V / R",v:[["a","전압 V","V"],["b","저항 R","Ω"]],p:[[220,44],[100,20],[24,6],[110,55],[200,50]],u:"A",q:v=>`저항 ${v.b} Ω에 ${v.a} V를 가하면 흐르는 전류는?`,f:v=>v.a/v.b,s:v=>`${v.a} / ${v.b}`,w:v=>[v.a*v.b,v.b/v.a,v.a/v.b*2],t:"구하는 것을 손으로 가리면 식이 보이는 VIR 삼각형."},
+{n:"저항에서 소비되는 전력",c:"직류회로",fm:"P = V² / R",v:[["a","전압 V","V"],["b","저항 R","Ω"]],p:[[100,20],[200,40],[220,48.4],[100,50],[20,5]],u:"W",q:v=>`저항 ${v.b} Ω에 ${v.a} V를 가했을 때 소비 전력은?`,f:v=>v.a**2/v.b,s:v=>`${v.a}² / ${v.b}`,w:v=>[v.a/v.b,v.a*v.b,v.a**2/v.b/2],t:"P = VI = I²R = V²/R. 주어진 값에 맞는 식을 고른다."},
+{n:"배율기 저항",c:"직류회로",fm:"Rm = (m - 1) × rv",v:[["a","확대 배수 m","배"],["b","전압계 내부 저항 rv","Ω"]],p:[[10,1000],[5,2000],[4,500],[20,100]],u:"Ω",q:v=>`내부 저항이 ${v.b} Ω인 전압계의 측정 범위를 ${v.a}배로 넓히려면 배율기 저항은?`,f:v=>(v.a-1)*v.b,s:v=>`(${v.a} - 1) × ${v.b}`,w:v=>[v.a*v.b,v.b/(v.a-1),(v.a+1)*v.b],t:"배율기는 직렬이라 저항이 크다 → 곱하기."},
+{n:"분류기 저항",c:"직류회로",fm:"Rs = ra / (m - 1)",v:[["a","확대 배수 m","배"],["b","전류계 내부 저항 ra","Ω"]],p:[[10,0.9],[5,0.4],[11,1],[6,5]],u:"Ω",q:v=>`내부 저항이 ${v.b} Ω인 전류계의 측정 범위를 ${v.a}배로 넓히려면 분류기 저항은?`,f:v=>v.b/(v.a-1),s:v=>`${v.b} / (${v.a} - 1)`,w:v=>[v.b*(v.a-1),v.b/v.a,v.b/(v.a+1)],t:"분류기는 병렬이라 저항이 작다 → 나누기."},
+{n:"전지의 직렬 접속 전류",c:"직류회로",fm:"I = nE / (nr + R)",v:[["a","전지 개수 n","개"],["b","기전력 E","V"],["d","내부 저항 r","Ω"],["e","부하 저항 R","Ω"]],p:[[10,1.5,0.1,4],[5,2,0.2,4],[4,1.5,0.5,1],[6,2,0.5,3]],u:"A",q:v=>`기전력 ${v.b} V, 내부 저항 ${v.d} Ω인 전지 ${v.a}개를 직렬로 접속하고 ${v.e} Ω 부하를 연결했을 때 전류는?`,f:v=>v.a*v.b/(v.a*v.d+v.e),s:v=>`(${v.a} × ${v.b}) / (${v.a} × ${v.d} + ${v.e})`,w:v=>[v.a*v.b/v.e,v.b/(v.a*v.d+v.e),v.a*v.b/(v.d+v.e)],t:"기전력도 n배, 내부 저항도 n배."},
+{n:"줄열",c:"전열·전기화학",fm:"H = 0.24 I²Rt [cal]",v:[["a","전류 I","A"],["b","저항 R","Ω"],["d","시간 t","초"]],p:[[5,10,60],[2,50,60],[10,20,30],[3,100,10]],u:"cal",q:v=>`${v.b} Ω 저항에 ${v.a} A의 전류가 ${v.d}초 동안 흐를 때 발생하는 열량은?`,f:v=>.24*v.a**2*v.b*v.d,s:v=>`0.24 × ${v.a}² × ${v.b} × ${v.d}`,w:v=>[v.a**2*v.b*v.d,.24*v.a*v.b*v.d,.24*v.a**2*v.b],t:"J이면 I²Rt, cal이면 0.24를 곱한다."},
+{n:"직렬 합성 정전용량",c:"정전기·콘덴서",fm:"C = C₁C₂ / (C₁ + C₂)",v:[["a","C₁","μF"],["b","C₂","μF"]],p:[[6,3],[4,12],[20,30],[2,6],[10,15]],u:"μF",q:v=>`${v.a} μF과 ${v.b} μF 콘덴서를 직렬로 접속했을 때 합성 정전용량은?`,f:v=>v.a*v.b/(v.a+v.b),s:v=>`(${v.a} × ${v.b}) / (${v.a} + ${v.b})`,w:v=>[v.a+v.b,(v.a+v.b)/2,(v.a+v.b)/(v.a*v.b)],t:"저항의 병렬 공식과 똑같다."},
+{n:"콘덴서에 저장되는 에너지",c:"정전기·콘덴서",fm:"W = ½CV²",v:[["a","정전용량 C","μF"],["b","전압 V","V"]],p:[[10,100],[20,200],[5,200],[100,100],[2,1000]],u:"J",q:v=>`${v.a} μF 콘덴서에 ${v.b} V를 가했을 때 저장되는 에너지는?`,f:v=>.5*v.a*1e-6*v.b**2,s:v=>`½ × ${v.a}×10⁻⁶ × ${v.b}²`,w:v=>[v.a*1e-6*v.b**2,.5*v.a*1e-6*v.b,.05*v.a*1e-6*v.b**2],t:"μ = 10⁻⁶를 빠뜨리지 않기."},
+{n:"쿨롱의 힘",c:"정전기·콘덴서",fm:"F = 9×10⁹ × Q₁Q₂ / r²",v:[["a","Q₁","μC"],["b","Q₂","μC"],["d","거리 r","m"]],p:[[10,20,1],[4,5,0.3],[20,20,2],[2,5,0.1]],u:"N",q:v=>`진공 중에서 ${v.a} μC과 ${v.b} μC의 두 점전하가 ${v.d} m 떨어져 있을 때 작용하는 힘은?`,f:v=>9e9*v.a*1e-6*v.b*1e-6/v.d**2,s:v=>`9×10⁹ × (${v.a}×10⁻⁶ × ${v.b}×10⁻⁶) / ${v.d}²`,w:v=>{const f=9e9*v.a*v.b*1e-12;return [f/v.d,f/v.d**2/2,f/v.d**2*10]},t:"μ가 두 번 → 10⁻¹². 거리는 제곱."},
+{n:"코일에 저장되는 에너지",c:"자기·전자유도",fm:"W = ½LI²",v:[["a","인덕턴스 L","H"],["b","전류 I","A"]],p:[[0.2,10],[2,5],[0.5,4],[4,3]],u:"J",q:v=>`자체 인덕턴스 ${v.a} H인 코일에 ${v.b} A가 흐를 때 저장되는 에너지는?`,f:v=>.5*v.a*v.b**2,s:v=>`½ × ${v.a} × ${v.b}²`,w:v=>[v.a*v.b**2,.5*v.a*v.b,v.a*v.b],t:"콘덴서 ½CV², 코일 ½LI². 모양이 쌍둥이."},
+{n:"유도 기전력",c:"자기·전자유도",fm:"e = N × ΔΦ / Δt",v:[["a","감은 수 N","회"],["b","자속 변화 ΔΦ","Wb"],["d","시간 Δt","초"]],p:[[100,0.2,0.5],[50,0.6,2],[200,0.03,0.1],[10,1,0.5]],u:"V",q:v=>`감은 수 ${v.a}회인 코일의 자속이 ${v.d}초 동안 ${v.b} Wb 변했을 때 유도 기전력의 크기는?`,f:v=>v.a*v.b/v.d,s:v=>`${v.a} × ${v.b} / ${v.d}`,w:v=>[v.a*v.b*v.d,v.a*v.b,v.b/v.d],t:"빨리 변할수록(Δt가 작을수록) 크다."},
+{n:"도체가 받는 전자력",c:"자기·전자유도",fm:"F = BIl sinθ (직각이면 sin90° = 1)",v:[["a","자속 밀도 B","Wb/m²"],["b","전류 I","A"],["d","길이 l","m"]],p:[[2,5,0.5],[0.5,10,2],[1.5,8,0.5],[3,4,0.25]],u:"N",q:v=>`자속 밀도 ${v.a} Wb/m²인 자기장과 직각으로 놓인 길이 ${v.d} m 도체에 ${v.b} A가 흐를 때 받는 힘은?`,f:v=>v.a*v.b*v.d,s:v=>`${v.a} × ${v.b} × ${v.d} × 1`,w:v=>[v.a*v.b,v.a*v.b*v.d/2,v.a*v.b/v.d],t:"전동기의 힘 F = BIl, 발전기의 기전력 e = Blv."},
+{n:"교류의 실효값",c:"교류회로",fm:"V = Vm / √2",v:[["a","최댓값 Vm","V"]],p:[[141.4],[311],[282.8],[200],[100]],u:"V",q:v=>`최댓값이 ${v.a} V인 사인파 교류의 실효값은 약 얼마인가?`,f:v=>v.a/S2,s:v=>`${v.a} / 1.414`,w:v=>[v.a*S2,v.a*2/Math.PI,v.a/S3],t:"최댓값 × 0.707."},
+{n:"R-X 직렬 임피던스",c:"교류회로",fm:"Z = √(R² + X²)",v:[["a","저항 R","Ω"],["b","리액턴스 X","Ω"]],p:[[3,4],[6,8],[4,3],[8,6],[5,12],[12,16]],u:"Ω",q:v=>`R = ${v.a} Ω, X = ${v.b} Ω인 직렬 회로의 임피던스는?`,f:v=>Math.hypot(v.a,v.b),s:v=>`√(${v.a}² + ${v.b}²)`,w:v=>[v.a+v.b,Math.abs(v.a-v.b),v.a*v.b/(v.a+v.b)],t:"3-4-5, 6-8-10, 5-12-13 직각삼각형을 외워 두면 바로 나온다."},
+{n:"R-X 직렬 회로의 역률",c:"교류회로",fm:"cosθ = R / √(R² + X²)",v:[["a","저항 R","Ω"],["b","리액턴스 X","Ω"]],p:[[3,4],[8,6],[6,8],[4,3],[5,12]],u:"",q:v=>`R = ${v.a} Ω, X = ${v.b} Ω인 직렬 회로의 역률은?`,f:v=>v.a/Math.hypot(v.a,v.b),s:v=>`${v.a} / √(${v.a}² + ${v.b}²)`,w:v=>[v.b/Math.hypot(v.a,v.b),v.a/(v.a+v.b),v.a>v.b?v.b/v.a:v.a/v.b],t:"cos은 R/Z, sin은 X/Z."},
+{n:"유도성 리액턴스",c:"교류회로",fm:"XL = 2πfL",v:[["a","주파수 f","Hz"],["b","인덕턴스 L","H"]],p:[[60,0.1],[60,0.05],[50,0.1],[60,0.2]],u:"Ω",q:v=>`${v.a} Hz 전원에 연결된 ${v.b} H 코일의 유도성 리액턴스는 약 얼마인가?`,f:v=>2*Math.PI*v.a*v.b,s:v=>`2 × 3.14 × ${v.a} × ${v.b}`,w:v=>[Math.PI*v.a*v.b,1/(2*Math.PI*v.a*v.b),v.a*v.b],t:"60 Hz면 2πf = 377."},
+{n:"공진 주파수",c:"교류회로",fm:"f = 1 / (2π√(LC))",v:[["a","인덕턴스 L","H"],["b","정전용량 C","μF"]],p:[[0.1,100],[0.4,10],[1,25],[0.01,1]],u:"Hz",q:v=>`L = ${v.a} H, C = ${v.b} μF인 직렬 회로의 공진 주파수는 약 얼마인가?`,f:v=>1/(2*Math.PI*Math.sqrt(v.a*v.b*1e-6)),s:v=>`1 / (2 × 3.14 × √(${v.a} × ${v.b}×10⁻⁶))`,w:v=>{const k=1/Math.sqrt(v.a*v.b*1e-6);return [k,k/Math.PI,k/(4*Math.PI)]},t:"XL = XC를 f에 대해 푼 식."},
+{n:"3상 유효전력",c:"교류회로",fm:"P = √3 V I cosθ",v:[["a","선간 전압 V","V"],["b","선전류 I","A"],["d","역률 cosθ",""]],p:[[200,10,0.8],[220,20,0.9],[380,10,0.85],[200,30,0.6]],u:"W",q:v=>`선간 전압 ${v.a} V, 선전류 ${v.b} A, 역률 ${v.d}인 3상 부하의 소비 전력은 약 얼마인가?`,f:v=>S3*v.a*v.b*v.d,s:v=>`1.732 × ${v.a} × ${v.b} × ${v.d}`,w:v=>[v.a*v.b*v.d,3*v.a*v.b*v.d,S3*v.a*v.b],t:"선간값·선전류면 √3, 상전압·상전류면 3."},
+{n:"직류 발전기의 유도 기전력",c:"직류기",fm:"E = pZΦN / (60a)",v:[["a","극수 p","극"],["b","도체 수 Z","개"],["d","극당 자속 Φ","Wb"],["e","회전수 N","rpm"],["g","병렬 회로 수 a (중권 = p, 파권 = 2)","개"]],p:[[4,400,0.01,600,2],[6,300,0.02,500,6],[4,250,0.02,1200,4],[8,500,0.01,600,2]],u:"V",q:v=>`${v.a}극, 도체 수 ${v.b}, 극당 자속 ${v.d} Wb, ${v.e} rpm인 ${v.g==2?"파권":"중권"} 직류 발전기의 유도 기전력은?`,f:v=>v.a*v.b*v.d*v.e/(60*v.g),s:v=>`(${v.a} × ${v.b} × ${v.d} × ${v.e}) / (60 × ${v.g})`,w:v=>{const k=v.a*v.b*v.d*v.e/60;return [k,k/(v.g==2?v.a:2),k/v.g/2]},t:"먼저 중권(a = p)인지 파권(a = 2)인지 확인."},
+{n:"직류 전동기의 역기전력",c:"직류기",fm:"E = V - IaRa",v:[["a","단자 전압 V","V"],["b","전기자 전류 Ia","A"],["d","전기자 저항 Ra","Ω"]],p:[[220,50,0.2],[100,20,0.5],[200,100,0.1],[110,40,0.25]],u:"V",q:v=>`단자 전압 ${v.a} V, 전기자 전류 ${v.b} A, 전기자 저항 ${v.d} Ω인 직류 전동기의 역기전력은?`,f:v=>v.a-v.b*v.d,s:v=>`${v.a} - ${v.b} × ${v.d}`,w:v=>[v.a+v.b*v.d,v.b*v.d,v.a-v.b*v.d/2],t:"전동기는 빼기(V - IR), 발전기는 더하기(V + IR)."},
+{n:"전동기의 토크",c:"직류기",fm:"T = 0.975 × P / N [kg·m]",v:[["a","출력 P","W"],["b","회전수 N","rpm"]],p:[[10000,1000],[5000,1500],[3700,1750],[7500,1200]],u:"kg·m",q:v=>`출력 ${v.a.toLocaleString()} W, 회전수 ${v.b.toLocaleString()} rpm인 전동기의 토크는 약 몇 kg·m인가?`,f:v=>.975*v.a/v.b,s:v=>`0.975 × ${v.a} / ${v.b}`,w:v=>[9.55*v.a/v.b,v.a/v.b/2,.0975*v.a/v.b],t:"N·m로 물으면 0.975 대신 9.55."},
+{n:"변압기의 2차 전압",c:"변압기",fm:"a = N₁/N₂ = V₁/V₂ → V₂ = V₁ / a",v:[["a","1차 전압 V₁","V"],["b","권수비 a",""]],p:[[6600,30],[3300,15],[6600,60],[2200,20]],u:"V",q:v=>`권수비가 ${v.b}인 변압기의 1차에 ${v.a.toLocaleString()} V를 가하면 2차 전압은?`,f:v=>v.a/v.b,s:v=>`${v.a} / ${v.b}`,w:v=>[v.a*v.b,v.a/v.b/2,v.a/v.b*S3],t:"전류는 반대로 a배가 된다."},
+{n:"V결선 출력",c:"변압기",fm:"Pv = √3 × P₁",v:[["a","변압기 1대 용량 P₁","kVA"]],p:[[10],[20],[50],[100]],u:"kVA",q:v=>`${v.a} kVA 단상 변압기 2대를 V결선했을 때 3상 출력은 약 얼마인가?`,f:v=>S3*v.a,s:v=>`1.732 × ${v.a}`,w:v=>[2*v.a,3*v.a,v.a/S3],t:"2대지만 2배가 아니라 √3배."},
+{n:"전압 변동률",c:"변압기",fm:"ε = (V₀ - Vn) / Vn × 100",v:[["a","무부하 전압 V₀","V"],["b","정격 전압 Vn","V"]],p:[[242,220],[210,200],[103,100],[231,220]],u:"%",q:v=>`무부하 전압 ${v.a} V, 정격 전압 ${v.b} V일 때 전압 변동률은?`,f:v=>(v.a-v.b)/v.b*100,s:v=>`(${v.a} - ${v.b}) / ${v.b} × 100`,w:v=>[(v.a-v.b)/v.a*100,v.a-v.b+1,(v.a-v.b)/v.b*200],t:"분모는 무부하가 아니라 '정격'."},
+{n:"변압기의 효율",c:"변압기",fm:"η = 출력 / (출력 + 철손 + 동손) × 100",v:[["a","출력 P","kW"],["b","철손","kW"],["d","동손","kW"]],p:[[100,2,3],[50,1,1.5],[20,0.4,0.6],[10,0.3,0.2]],u:"%",q:v=>`출력 ${v.a} kW, 철손 ${v.b} kW, 동손 ${v.d} kW인 변압기의 효율은 약 얼마인가?`,f:v=>v.a/(v.a+v.b+v.d)*100,s:v=>`${v.a} / (${v.a} + ${v.b} + ${v.d}) × 100`,w:v=>[(v.a-v.b-v.d)/(v.a+v.b+v.d)*100,v.a/(v.a+v.b)*100,v.a/(v.a+2*(v.b+v.d))*100],t:"입력 = 출력 + 손실."},
+{n:"동기 속도",c:"유도기",fm:"Ns = 120f / p",v:[["a","주파수 f","Hz"],["b","극수 p","극"]],p:[[60,4],[60,6],[60,8],[50,4],[60,2],[60,12]],u:"rpm",q:v=>`${v.a} Hz, ${v.b}극 회전기의 동기 속도는?`,f:v=>120*v.a/v.b,s:v=>`(120 × ${v.a}) / ${v.b}`,w:v=>[60*v.a/v.b,240*v.a/v.b,120*v.a/(v.b+2)],t:"60 Hz: 2극 3600, 4극 1800, 6극 1200, 8극 900."},
+{n:"유도 전동기의 회전수",c:"유도기",fm:"N = (1 - s) × 120f / p",v:[["a","주파수 f","Hz"],["b","극수 p","극"],["d","슬립 s","%"]],p:[[60,4,5],[60,6,4],[60,4,3],[60,8,5],[50,4,4]],u:"rpm",q:v=>`${v.a} Hz, ${v.b}극 유도 전동기의 슬립이 ${v.d}%일 때 회전수는?`,f:v=>120*v.a/v.b*(1-v.d/100),s:v=>`(1 - ${v.d/100}) × (120 × ${v.a} / ${v.b})`,w:v=>{const n=120*v.a/v.b;return [n,n*(1+v.d/100),n*(1-v.d/50)]},t:"동기 속도를 먼저 구하고 슬립만큼 뺀다."},
+{n:"슬립 계산",c:"유도기",fm:"s = (Ns - N) / Ns × 100",v:[["a","동기 속도 Ns","rpm"],["b","회전수 N","rpm"]],p:[[1800,1710],[1200,1140],[1800,1746],[3600,3420],[900,864]],u:"%",q:v=>`동기 속도 ${v.a.toLocaleString()} rpm, 회전수 ${v.b.toLocaleString()} rpm인 유도 전동기의 슬립은?`,f:v=>(v.a-v.b)/v.a*100,s:v=>`(${v.a} - ${v.b}) / ${v.a} × 100`,w:v=>[(v.a-v.b)/v.b*100,v.b/v.a*100,(v.a-v.b)/v.a*200],t:"분모는 동기 속도."},
+{n:"유도 전동기의 2차 동손",c:"유도기",fm:"Pc₂ = s × P₂",v:[["a","2차 입력 P₂","kW"],["b","슬립 s","%"]],p:[[10,4],[15,5],[20,3],[50,4]],u:"kW",q:v=>`2차 입력이 ${v.a} kW, 슬립이 ${v.b}%인 유도 전동기의 2차 동손은?`,f:v=>v.a*v.b/100,s:v=>`${v.b/100} × ${v.a}`,w:v=>[v.a*(1-v.b/100),v.a*v.b/10,v.a*v.b/200],t:"P₂ : Pc₂ : Po = 1 : s : (1 - s)."},
+{n:"단락비",c:"동기기",fm:"Ks = 100 / %Z",v:[["a","퍼센트 동기 임피던스 %Z","%"]],p:[[80],[125],[62.5],[50]],u:"",q:v=>`퍼센트 동기 임피던스가 ${v.a}%인 동기 발전기의 단락비는?`,f:v=>100/v.a,s:v=>`100 / ${v.a}`,w:v=>[v.a/100,200/v.a,v.a/50],t:"%Z와 단락비는 역수 관계."},
+{n:"단상 반파 정류 전압",c:"전력전자",fm:"Ed = 0.45 V",v:[["a","교류 실효값 V","V"]],p:[[100],[200],[220],[110]],u:"V",q:v=>`교류 ${v.a} V를 단상 반파 정류했을 때 직류 평균 전압은 약 얼마인가?`,f:v=>.45*v.a,s:v=>`0.45 × ${v.a}`,w:v=>[.9*v.a,1.17*v.a,v.a/S2],t:"반파 0.45, 전파는 두 배인 0.9."},
+{n:"단상 전파 정류 전압",c:"전력전자",fm:"Ed = 0.9 V",v:[["a","교류 실효값 V","V"]],p:[[100],[200],[220],[110]],u:"V",q:v=>`교류 ${v.a} V를 단상 전파 정류했을 때 직류 평균 전압은 약 얼마인가?`,f:v=>.9*v.a,s:v=>`0.9 × ${v.a}`,w:v=>[.45*v.a,1.35*v.a,S2*v.a],t:"3상은 반파 1.17, 전파 1.35."},
+{n:"필요한 등의 수",c:"특수장소·조명",fm:"N = E A D / (F U)",v:[["a","조도 E","lx"],["b","면적 A","m²"],["d","감광 보상률 D",""],["e","1등의 광속 F","lm"],["g","조명률 U",""]],p:[[200,100,1.5,3000,0.5],[300,50,1.2,3000,0.6],[150,80,1.5,3000,0.6],[100,120,1.5,2000,0.5]],u:"등",q:v=>`면적 ${v.b} m²인 방의 평균 조도를 ${v.a} lx로 하려면, 광속 ${v.e.toLocaleString()} lm인 등이 몇 개 필요한가? (감광 보상률 ${v.d}, 조명률 ${v.g})`,f:v=>Math.ceil(v.a*v.b*v.d/(v.e*v.g)-1e-9),s:v=>`(${v.a} × ${v.b} × ${v.d}) / (${v.e} × ${v.g})`,w:v=>{const n=Math.ceil(v.a*v.b*v.d/(v.e*v.g)-1e-9);return [Math.ceil(n*v.g),n*2,Math.ceil(n/v.d)]},t:"FUN = EAD. 소수가 나오면 무조건 올림."},
+{n:"점광원의 조도",c:"특수장소·조명",fm:"E = I / r²",v:[["a","광도 I","cd"],["b","거리 r","m"]],p:[[100,2],[400,4],[250,5],[180,3]],u:"lx",q:v=>`광도 ${v.a} cd인 점광원에서 ${v.b} m 떨어진 바로 아래 면의 조도는?`,f:v=>v.a/v.b**2,s:v=>`${v.a} / ${v.b}²`,w:v=>[v.a/v.b,v.a*v.b,v.a/v.b**2/2],t:"거리의 제곱에 반비례."},
+{n:"전주가 묻히는 깊이",c:"전선로·배전",fm:"15 m 이하: 전체 길이 × 1/6 이상, 15 m 초과: 2.5 m 이상 (설계 하중 6.8 kN 이하 기준)",v:[["a","전주 길이","m"]],p:[[12],[9],[15],[10]],u:"m",ok:v=>v.a<=15||"15 m를 넘으면 1/6 식을 쓰지 않고 2.5 m 이상(철근 콘크리트주 16~20 m는 2.8 m 이상)으로 해요.",q:v=>`길이 ${v.a} m인 전주(설계 하중 6.8 kN 이하)를 세울 때 땅에 묻히는 깊이는 최소 약 몇 m인가?`,f:v=>v.a/6,s:v=>`${v.a} × 1/6`,w:v=>[v.a/5,v.a/8,v.a/4],t:"15 m에서 1/6이 딱 2.5 m."},
+{n:"최대 수용 전력",c:"전선로·배전",fm:"최대 수용 전력 = 설비 용량 × 수용률",v:[["a","설비 용량","kW"],["b","수용률","%"]],p:[[500,60],[800,70],[200,80],[1000,55]],u:"kW",q:v=>`설비 용량 ${v.a} kW, 수용률 ${v.b}%일 때 최대 수용 전력은?`,f:v=>v.a*v.b/100,s:v=>`${v.a} × ${v.b/100}`,w:v=>[v.a/(v.b/100),v.a*(1-v.b/100),v.a*v.b/200],t:"수용률 = 최대 / 설비."},
+{n:"부하율 계산",c:"전선로·배전",fm:"부하율 = 평균 전력 / 최대 전력 × 100",v:[["a","하루 사용 전력량","kWh"],["b","최대 전력","kW"]],p:[[1200,100],[2400,200],[480,40],[720,50]],u:"%",q:v=>`하루 사용 전력량이 ${v.a.toLocaleString()} kWh, 최대 전력이 ${v.b} kW일 때 일 부하율은?`,f:v=>v.a/24/v.b*100,s:v=>`(${v.a} / 24) / ${v.b} × 100`,w:v=>[v.a/24/v.b*50,v.a/24/v.b*150,v.a/24/v.b*80],t:"평균 전력 = 전력량 ÷ 24시간."},
+{n:"역률 개선용 콘덴서 용량",c:"전선로·배전",fm:"Q = P (tanθ₁ - tanθ₂)",v:[["a","유효전력 P","kW"],["b","개선 전 역률 cosθ₁",""],["d","개선 후 역률 cosθ₂",""]],p:[[100,0.6,0.8],[200,0.6,1],[100,0.8,1],[400,0.6,0.8]],u:"kVA",ok:v=>(v.b>0&&v.b<=1&&v.d>0&&v.d<=1)||"역률은 0보다 크고 1 이하인 값으로 넣어 주세요.",q:v=>`${v.a} kW 부하의 역률을 ${v.b}에서 ${v.d}(으)로 개선하려면 필요한 콘덴서 용량은 약 얼마인가?`,f:v=>v.a*(Math.tan(Math.acos(v.b))-Math.tan(Math.acos(v.d))),s:v=>`${v.a} × (${R(Math.tan(Math.acos(v.b)))} - ${R(Math.tan(Math.acos(v.d)))})`,w:v=>[v.a*(v.d-v.b),v.a*Math.tan(Math.acos(v.b))*1.25,v.a*v.b],t:"역률 0.6이면 tanθ = 4/3, 0.8이면 3/4, 1이면 0."},
+{n:"변압기 중성점 접지 저항",c:"접지·보호",fm:"R = 150 / Ig (자동 차단 2초 이내 300, 1초 이내 600)",v:[["a","1선 지락 전류 Ig","A"]],p:[[5],[10],[3],[15]],u:"Ω",q:v=>`고압 측 1선 지락 전류가 ${v.a} A일 때 변압기 중성점 접지 저항은 몇 Ω 이하인가? (자동 차단 장치 없음)`,f:v=>150/v.a,s:v=>`150 / ${v.a}`,w:v=>[300/v.a,600/v.a,75/v.a],t:"150 → 2초 300 → 1초 600."}
+];
+const RULES=[
+["짝으로 외우기: 이론","<b>왼손 vs 오른손</b>: 전동기 vs 발전기<br><b>패러데이 vs 렌츠</b>: 크기 vs 방향<br><b>제베크 vs 펠티에</b>: 온도차→전기 vs 전류→열<br><b>배율기 vs 분류기</b>: 전압계 직렬 vs 전류계 병렬<br><b>Y vs Δ</b>: 전압이 √3배 vs 전류가 √3배"],
+["짝으로 외우기: 기기","<b>중권 vs 파권</b>: 병렬 회로 수 p, 대전류 vs 2, 고전압<br><b>철손 vs 동손</b>: 부하와 무관 vs 부하 전류의 제곱<br><b>무부하 시험 vs 단락 시험</b>: 철손 vs 동손<br><b>과여자 vs 부족여자</b>: 콘덴서 vs 리액터<br><b>PT vs CT</b>: 2차 110 V, 단락 금지 vs 2차 5 A, 개방 금지"],
+["지지점 간 거리","합성수지관 <b>1.5 m</b> · 케이블, 라이팅덕트 <b>2 m</b> · 금속덕트, 버스덕트 <b>3 m</b> · 캡타이어 케이블 <b>1 m</b>"],
+["안전율","지지물 기초 <b>2.0</b> · 철탑(이상 시 상정 하중) <b>1.33</b> · 지지선 <b>2.5</b> · 케이블트레이 <b>1.5</b>"],
+["특수 장소 공사 방법","폭연성 분진·가연성 가스 → <b>금속관, 케이블</b><br>가연성 분진·위험물 → <b>합성수지관, 금속관, 케이블</b><br>금속관과 케이블은 어디서나 되니, 합성수지관이 되는지만 구분하세요."],
+["정류 숫자 4개","단상 반파 <b>0.45</b> · 단상 전파 <b>0.9</b> · 3상 반파 <b>1.17</b> · 3상 전파 <b>1.35</b>"],
+["옛 기출과 달라진 것","저압: 600 V → <b>교류 1 kV, 직류 1.5 kV</b><br>전선 색: 흑·적·청 → <b>갈·흑·회</b>, 중성선 청색<br>제1·2·3종 접지 → <b>폐지</b><br>직접 매설 깊이: 1.2 m → <b>1.0 m</b><br>용어: 지선 → <b>지지선</b>, 이격 거리 → <b>간격</b>, 연접 인입선 → <b>이웃 연결 인입선</b>"],
+["계산 문제 푸는 순서","① 주어진 값에 기호를 붙인다 → ② 단위를 맞춘다 (μ = 10⁻⁶, m = 10⁻³, k = 10³) → ③ 공식을 쓴다 → ④ 대입한다 → ⑤ 제곱, 분모, √3을 빠뜨리지 않았는지 확인한다"]
+];
+
+// ===== 문제 만들기 =====
+const K=CATS.flatMap(c=>(KD[c]||[]).map(([n,d,t])=>({n,d,t,c})));
+const M=CATS.flatMap(c=>(MD[c]||[]).map(([q,a,w,t])=>({q,a,w,t,c})));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function others(k,n){ return shuffle(K.filter(x=>x!==k&&x.c===k.c)).slice(0,n); }
+const tipHtml=t=>t?`<div class="tip"><b>암기</b> ${esc(t)}</div>`:"";
+function qK(k,type){
+  const o=others(k,3), base={id:`K|${k.n}|${type}`,key:k.n,c:k.c,name:k.n,exp:`<b>${esc(k.n)}</b> — ${esc(k.d)}${tipHtml(k.t)}`};
+  return type===1
+   ?{...base,kind:"설명 고르기",q:`<span class="code">${esc(k.n)}</span> 에 대한 설명으로 옳은 것은?`,ans:k.d,opts:shuffle([k.d,...o.map(x=>x.d)])}
+   :{...base,kind:"개념 고르기",q:`다음 설명에 해당하는 것은?<br><span>"${esc(k.d)}"</span>`,ans:k.n,opts:shuffle([k.n,...o.map(x=>x.n)])};
+}
+function qM(m){ return {id:"M|"+m.q,key:m.q,c:m.c,name:m.q,kind:"핵심 암기",q:esc(m.q),ans:m.a,opts:shuffle([m.a,...m.w]),exp:`정답: <b>${esc(m.a)}</b>${tipHtml(m.t)}`}; }
+const vals=(f,arr)=>Object.fromEntries(f.v.map((x,i)=>[x[0],arr[i]]));
+const withU=(x,u)=>u?`${R(x)} ${u}`:R(x);
+function solveHtml(f,v){ const r=f.f(v); return `<div class="stp"><b>① 공식</b> ${esc(f.fm)}</div><div class="stp"><b>② 대입</b> ${esc(f.s(v))}</div><div class="stp"><b>③ 답</b> <b>${esc(withU(r,f.u))}</b></div>`; }
+function qC(f){
+  const v=vals(f,f.p[Math.floor(Math.random()*f.p.length)]), a=f.f(v), ans=withU(a,f.u), opts=[ans];
+  const cand=f.w(v).concat([a*2,a*.5,a*1.5,a*.75,a*1.25,a*3].map(x=>f.u==="등"?Math.ceil(x):x));
+  for(const x of cand){ const s=withU(x,f.u); if(opts.length<4&&x>0&&isFinite(x)&&!opts.includes(s)&&Math.abs(x-a)/a>.015&&!(f.n.includes("역률")&&f.u===""&&x>1)) opts.push(s); }
+  return {id:"C|"+f.n,key:f.n,c:f.c,name:f.n,kind:"계산",q:esc(f.q(v)),ans,opts:shuffle(opts),exp:solveHtml(f,v)+tipHtml(f.t)};
+}
+const inScope=(c,s)=>s==="all"||c===s||(SUBJ[s]||[]).includes(c);
+function makers(scope,kind){
+  const out=[];
+  if(kind==="all"||kind==="K") K.filter(k=>inScope(k.c,scope)).forEach(k=>out.push([k.n,()=>qK(k,Math.random()<.5?1:2)]));
+  if(kind==="all"||kind==="M") M.filter(m=>inScope(m.c,scope)).forEach(m=>out.push([m.q,()=>qM(m)]));
+  if(kind==="all"||kind==="C") C.filter(f=>inScope(f.c,scope)).forEach(f=>out.push([f.n,()=>qC(f)]));
+  return out;
+}
+const draw=(scope,kind,n)=>shuffle(makers(scope,kind)).slice(0,n).map(x=>x[1]());
+function qById(id){
+  const [t,a,b]=id.split("|");
+  if(t==="K"){ const k=K.find(x=>x.n===a); return k?qK(k,Number(b)):null; }
+  if(t==="M"){ const m=M.find(x=>x.q===a); return m?qM(m):null; }
+  const f=C.find(x=>x.n===a); return f?qC(f):null;
+}
+// 모의고사: 과목별 20문제, 그중 계산은 과목마다 6·6·3문제
+function mock(){ const n={"전기이론":6,"전기기기":6,"전기설비":3}; return Object.keys(SUBJ).flatMap(s=>{ const c=draw(s,"C",n[s]); return shuffle(c.concat(shuffle(makers(s,"K").concat(makers(s,"M"))).slice(0,20-c.length).map(x=>x[1]()))); }); }
+
+// ===== 저장 =====
+const KEY="elec_demo_wrong_v1", RUN="elec_demo_run_v1";
+const get=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))??d; }catch(e){ return d; } };
+const put=(k,v)=>{ try{ v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+let mem=get(KEY,[]);
+const saveWrong=a=>{ mem=a; put(KEY,a); };
+const $=id=>document.getElementById(id), app=$("app");
+let cfg={scope:"all",kind:"all",count:20}, st=null, tick=null;
+const saveRun=()=>put(RUN,st);
+function page(h){
+  clearInterval(tick);
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+const paths = {
+ arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+ right:'<path d="m9 6 6 6-6 6"/>',
+ home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+ clock:'<circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 4v4l3 2"/>',
+ review:'<path d="M3 5v6h6M3 11a9 9 0 1 1 2 7m5-5 2 2 5-5"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/>',
+ book:'<path d="M12 6C8 3 4 4 2 5v14c3-1 6-2 10 1 4-3 7-2 10-1V5c-3-1-6-2-10 1zm0 0v14"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.15"/>',
+ yes:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ no:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
+ wave:'<path d="M2 12h3l4-9 5 18 4-9h4"/>',
+ motor:'<circle cx="12" cy="12" r="8"/><path d="M1 12h3m16 0h3M9 15V9l3 4 3-4v6"/>',
+ plug:'<path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 1 1-14 0zM12 18v4"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8L20 9h-8z" fill="currentColor" stroke-linejoin="round"/>',
+ layers:'<path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/>'
+};
+const icon=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[k]}</svg>`;
+function subjectButton(value,title,index,selected){
+  const phase=["L1","L2","L3","N"][index],badge=["wave","motor","plug","grid"][index];
+  return `<button class="breaker${selected?" on":""}" aria-pressed="${selected}" data-g="scope" data-v="${value}" style="--wire:var(--${phase.toLowerCase()})">
+    <span class="module">
+      <span class="modTop" aria-hidden="true"><b>${phase}</b><i class="led"></i></span>
+      <span class="nightIcon" aria-hidden="true">${icon(badge)}</span>
+      <strong>${title}</strong>
+      <span class="stateText" aria-hidden="true">${selected?"ON":"OFF"}</span>
+    </span></button>`;
+}
+function home(){
+ const run=get(RUN,null)||st;
+ const subjects=Object.keys(SUBJ), sub=subjects.find(s=>s===cfg.scope||SUBJ[s].includes(cfg.scope));
+ const pool=makers(cfg.scope,cfg.kind).length, count=Math.min(pool,cfg.count);
+ const chip=(g,v,l)=>`<button class="chip${cfg[g]===v?" on":""}" data-g="${g}" data-v="${v}" aria-pressed="${cfg[g]===v}">${l}</button>`;
+ const tool=(id,pic,name,desc,disabled=false)=>`<button class="tool" id="${id}" ${disabled?"disabled":""}><span class="toolIcon">${icon(pic)}</span><span><b>${name}</b><small>${desc}</small></span>${icon("right")}</button>`;
+ const y=window.scrollY;
+ page(`<main class="wrap home">
+  <div class="headline"><h1>랜덤 문제 풀기</h1>
+   <div class="total">${icon("layers")}<span>개념 <b>${K.length}</b></span><i></i><span>암기 <b>${M.length}</b></span><i></i><span>계산 <b>${C.length}</b></span></div>
+  </div>
+  ${run?`<button id="resume">${icon("review")}<b>${({exam:"모의고사",wrong:"오답",quiz:"랜덤 문제"})[run.mode]} 이어서 풀기</b><span>${run.i+1} / ${run.list.length}</span>${icon("arrow")}</button>`:""}
+  <div class="setup">
+    <section class="panel" aria-labelledby="subjectLabel">
+     <div class="panelTitle"><h2 id="subjectLabel">${icon("bolt")}과목 선택</h2><i aria-hidden="true"></i></div>
+     <div class="rack">${[...subjects,"all"].map((s,i)=>subjectButton(s,s==="all"?"전체":s,i,(sub||"all")===s)).join("")}</div>
+    </section>
+    <section class="config" aria-label="출제 설정">
+      ${sub?`<div class="topics"><label for="topic">단원</label><select id="topic">${[sub,...SUBJ[sub]].map(c=>`<option value="${c}"${c===cfg.scope?" selected":""}>${c===sub?"과목 전체":c}</option>`).join("")}</select></div>`:""}
+      <div><h2 id="kindTitle">문제 유형</h2><div class="seg" role="group" aria-labelledby="kindTitle">${[["all","섞어서"],["K","개념"],["M","암기"],["C","계산"]].map(([v,l])=>chip("kind",v,l)).join("")}</div></div>
+      <div><h2 id="countTitle">문제 수</h2><div class="seg" role="group" aria-labelledby="countTitle">${[10,20,40].map(n=>chip("count",n,n+"문제")).join("")}</div>
+      ${pool<cfg.count?`<div class="hint" role="status">${pool?`선택한 범위에서 ${pool}문제를 모두 풀어요.`:"이 단원에는 해당 유형이 없어요. 다른 유형을 골라 주세요."}</div>`:""}</div>
+      <button class="main" id="go" ${pool?"":"disabled"}>${pool?count+"문제 시작하기":"문제 유형 변경 필요"}${icon("arrow")}</button>
+    </section>
+  </div>
+  <h2 class="toolTitle">학습 도구</h2>
+  <div class="tools">
+    ${tool("mock","clock","실전 모의고사","60문제 · 60분")}
+    ${tool("wr","review","오답 다시 풀기",mem.length?"저장된 오답 "+mem.length+"개":"아직 오답이 없어요",!mem.length)}
+    ${tool("calc","calc","공식 계산기","공식 대입과 풀이 과정")}
+    ${tool("dict","book","개념 사전","개념 · 암기 · 공식 검색")}
+  </div>
+  <footer>
+   <details><summary>${icon("info")} 전선 색상과 학습 자료 안내</summary>
+    <p>과목 선택에 사용한 전선 색은 L1 갈색, L2 흑색, L3 회색, N 청색 순서예요.</p>
+    <p>이 문제집의 전기설비 수치는 2026년 1월 5일 시행 KEC(한국전기설비규정) 자료를 바탕으로 해요. 시험 전에는 최신 교재로 한 번 더 확인하세요.</p>
+   </details>
+   ${mem.length?`<button class="link" id="clr">오답 기록 지우기</button>`:""}
+  </footer>
+ </main>`);
+ window.scrollTo(0,y);
+ app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+    const {g,v}=b.dataset;
+    if(g==="scope"&&b.classList.contains("on")&&cfg.scope===v)return;
+    cfg[g]=g==="count"?Number(v):v; home();
+    app.querySelector(`[data-g="${g}"][data-v="${v}"]`)?.focus({preventScroll:true});
+ });
+ if(sub) $("topic").onchange=e=>{cfg.scope=e.target.value;home();$("topic").focus({preventScroll:true});};
+ if(run) $("resume").onclick=()=>{st=run;show();};
+ $("go").onclick=()=>start(draw(cfg.scope,cfg.kind,cfg.count),"quiz");
+ $("mock").onclick=()=>start(mock(),"exam");
+ $("wr").onclick=()=>start(shuffle(mem.map(qById).filter(Boolean)),"wrong");
+ $("calc").onclick=()=>calc(); $("dict").onclick=dict;
+ if(mem.length) $("clr").onclick=e=>{ if(e.target.dataset.sure){saveWrong([]);home();}else{e.target.dataset.sure=1;e.target.textContent="한 번 더 누르면 모두 지워요";}};
+}
+
+function start(list,mode){ if(!list.length) return home(); st={list,mode,i:0,pick:list.map(()=>null)}; if(mode==="exam") st.end=Date.now()+3600000; saveRun(); show(); }
+
+// ===== 문제 풀기 =====
+const ok=i=>st.pick[i]!==null&&st.list[i].opts[st.pick[i]]===st.list[i].ans;
+function record(i){ const id=st.list[i].id; if(ok(i)){ if(st.mode==="wrong") saveWrong(mem.filter(x=>x!==id)); } else if(!mem.includes(id)) saveWrong(mem.concat(id)); }
+function show(){
+  const it=st.list[st.i], tot=st.list.length, exam=st.mode==="exam", done=st.pick[st.i], last=st.i===tot-1;
+  page(`
+    <header class="band quiz"><div class="in"><div class="top"><span class="progressLabel">${{quiz:"랜덤 문제　",wrong:"오답 풀이　",exam:"모의고사　"}[st.mode]}${st.i+1} / ${tot}</span>${exam?`<b id="clock"></b>`:""}<button class="link" id="quit">${icon("home")}처음으로</button></div>
+    <div class="bar"><div style="width:${(st.i+1)/tot*100}%"></div></div>
+      <span class="tag">${subjOf(it.c)}<em>/</em>${it.c}<em>/</em>${it.kind}</span>
+      <div class="q" role="heading" aria-level="1">${it.q}</div>
+    </div></header>
+    <main class="in">
+      ${it.opts.map((o,j)=>`<button class="opt" data-k="${j}"><i>${j+1}</i><span>${esc(o)}</span></button>`).join("")}
+      <div id="fb" aria-live="polite"></div>
+      ${exam?`<div class="two"><button class="ghost" id="pv" ${st.i?"":"disabled"}>이전</button><button class="ghost" id="nx" ${last?"disabled":""}>다음</button></div><button class="${last?"main":"ghost"}" id="sub">제출하고 채점하기</button><div class="muted" id="left" style="margin-top:8px"></div>`:""}
+    </main>`);
+  $("quit").onclick=home;
+  const bs=[...app.querySelectorAll(".opt")];
+  if(exam){
+    const mark=()=>{ bs.forEach((b,j)=>{ b.classList.toggle("sel",j===st.pick[st.i]); b.setAttribute("aria-pressed",String(j===st.pick[st.i])); }); const n=st.pick.filter(x=>x===null).length; $("left").textContent=n?`아직 안 푼 문제 ${n}개`:"모든 문제를 풀었어요"; };
+    bs.forEach((b,j)=>b.onclick=()=>{ st.pick[st.i]=j; saveRun(); mark(); }); mark();
+    $("pv").onclick=()=>{ st.i--; saveRun(); show(); }; $("nx").onclick=()=>{ st.i++; saveRun(); show(); };
+    $("sub").onclick=e=>{ const n=st.pick.indexOf(null); if(n>=0&&!e.target.dataset.sure){ e.target.dataset.sure=1; e.target.textContent=`${n+1}번이 비어 있어요. 그래도 제출하려면 한 번 더`; return; } finish(); };
+    const t=()=>{ const s=Math.max(0,Math.round((st.end-Date.now())/1000)); if($("clock")) $("clock").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; if(!s) finish(true); };
+    tick=setInterval(t,1000); t(); return;
+  }
+  const reveal=()=>{
+    const p=st.pick[st.i];
+    bs.forEach((b,j)=>{ b.disabled=true; if(it.opts[j]===it.ans){b.classList.add("ok");b.insertAdjacentHTML("beforeend",'<strong>정답</strong>');} else if(j===p){b.classList.add("no");b.insertAdjacentHTML("beforeend",'<strong>내 답</strong>');} });
+    $("fb").innerHTML=`<div class="exp"><b class="verdict ${ok(st.i)?"ok":"no"}">${icon(ok(st.i)?"yes":"no")}${ok(st.i)?"정답입니다!":"틀렸어요."}</b><div style="margin-top:6px">${it.exp}</div></div><button class="main" id="nx">${last?"결과 보기":"다음 문제"}${icon("arrow")}</button>`;
+    $("nx").onclick=()=>{ if(last) finish(); else { st.i++; saveRun(); show(); } };
+  };
+  bs.forEach((b,j)=>b.onclick=()=>{ st.pick[st.i]=j; record(st.i); saveRun(); reveal(); $("nx").focus({preventScroll:true}); $("nx").scrollIntoView({block:"nearest"}); });
+  if(done!==null) reveal();
+}
+function finish(late){
+  clearInterval(tick);
+  const {list,mode}=st, tot=list.length, good=list.filter((_,i)=>ok(i)).length, score=Math.round(good/tot*100);
+  if(mode==="exam") list.forEach((_,i)=>record(i));
+  const wr=list.map((it,i)=>({it,i})).filter(x=>!ok(x.i)), pk=st.pick;
+  put(RUN,null); st=null;
+  const by=Object.keys(SUBJ).map(s=>{ const a=list.map((it,i)=>({it,i})).filter(x=>subjOf(x.it.c)===s); const g=a.filter(x=>!wr.some(w=>w.i===x.i)).length; return a.length?`<div class="sub"><span>${s}</span><div><i style="width:${g/a.length*100}%;background:var(--l${Object.keys(SUBJ).indexOf(s)+1})"></i></div><b>${g} / ${a.length}</b></div>`:""; }).join("");
+  page(`
+    <header class="band"><div class="in">
+      ${late?`<div class="muted">시간이 다 되어 자동으로 제출했어요.</div>`:""}
+      <div class="score">${score}<small>점</small></div>
+      <div class="muted">${tot}문제 중 ${good}문제 정답</div>
+      ${mode==="exam"?`<p><b class="${score>=60?"ok":"no"}">${good>=36?"합격 기준(60점)을 넘었어요!":"합격까지 "+(36-good)+"문제 남았어요."}</b></p>`:""}
+    </div></header>
+    <main class="in">
+      ${by}
+      ${wr.length?`<div><h2>틀린 문제 ${wr.length}개</h2>${wr.map(({it,i})=>`<div class="fn"><span class="tag muted">${it.c}</span><div style="margin:4px 0 8px;font-weight:700;font-size:18px">${it.q}</div><div class="muted">내 답: ${pk[i]===null?"안 풀었음":esc(it.opts[pk[i]])}</div><div>정답: <b class="ok">${esc(it.ans)}</b></div><div class="exp">${it.exp}</div></div>`).join("")}</div>`:`<p><b class="ok">모두 맞혔어요!</b></p>`}
+      <button class="main" id="again">${mode==="wrong"?"남은 오답 다시 풀기":"새 문제로 다시 풀기"}</button>
+      <button class="ghost" id="hm">처음으로</button>
+    </main>`);
+  if(mode==="wrong"&&!mem.length){ $("again").remove(); $("hm").className="main"; }
+  else $("again").onclick=()=>mode==="exam"?start(mock(),"exam"):mode==="wrong"?start(shuffle(mem.map(qById).filter(Boolean)),"wrong"):start(draw(cfg.scope,cfg.kind,cfg.count),"quiz");
+  $("hm").onclick=home;
+}
+
+// ===== 공식 계산기 =====
+function calc(name){
+  const f=C.find(x=>x.n===name)||C[0];
+  page(`
+    <header class="band"><div class="in"><div class="top"><h1 style="margin:0">공식 계산기</h1><button class="link" id="back">${icon("home")}처음으로</button></div>
+    <div class="muted">공식을 고르고 숫자를 넣으면 대입 과정과 답을 보여 줘요</div>
+      <label class="h" for="fx" style="margin-top:14px">공식</label>
+      <select class="field" id="fx">${Object.keys(SUBJ).map(s=>`<optgroup label="${s}">${C.filter(x=>subjOf(x.c)===s).map(x=>`<option${x===f?" selected":""}>${x.n}</option>`).join("")}</optgroup>`).join("")}</select>
+      <div class="fm">${esc(f.fm)}</div>
+    </div></header>
+    <main class="in">
+      ${f.v.map((x,i)=>`<label class="h" for="v_${x[0]}">${esc(x[1])}${x[2]?` [${esc(x[2])}]`:""}</label><input class="field" id="v_${x[0]}" inputmode="decimal" value="${f.p[0][i]}">`).join("")}
+      <div id="out" aria-live="polite"></div>
+      ${tipHtml(f.t)}
+    </main>`);
+  const run=()=>{
+    const v={}; let bad="";
+    f.v.forEach(x=>{ const t=$("v_"+x[0]).value.replace(/,/g,"").trim(), n=Number(t); if(!t||!isFinite(n)||n<=0) bad=bad||`'${x[1]}'에 0보다 큰 숫자를 넣어 주세요.`; v[x[0]]=n; });
+    const chk=!bad&&f.ok?f.ok(v):true; if(chk!==true) bad=chk;
+    $("out").innerHTML=`<div class="exp">${bad?`<b class="no">${esc(bad)}</b>`:solveHtml(f,v)}</div>`;
+  };
+  $("fx").onchange=e=>calc(e.target.value);
+  f.v.forEach(x=>$("v_"+x[0]).oninput=run); run();
+  $("back").onclick=home;
+}
+
+// ===== 개념 사전 =====
+function dict(){
+  page(`
+    <header class="band"><div class="in"><div class="top"><h1 style="margin:0">개념 사전</h1><button class="link" id="back">${icon("home")}처음으로</button></div>
+    <input class="field" id="s" aria-label="사전 검색" placeholder="예: 슬립, 접지, 전선 색, 역률"></div></header>
+    <main class="in">
+    <details><summary>외우기 규칙 ${RULES.length}가지</summary>${RULES.map((r,i)=>`<div style="margin-top:12px"><b>${i+1}. ${r[0]}</b><div style="font-size:15px;margin-top:4px">${r[1]}</div></div>`).join("")}</details>
+    <div id="list"></div></main>`);
+  const paint=()=>{
+    const t=$("s").value.trim().toLowerCase(), hit=(...a)=>!t||a.join(" ").toLowerCase().includes(t);
+    $("list").innerHTML=CATS.map(c=>{
+      const h=K.filter(k=>k.c===c&&hit(k.n,k.d,k.t,c)).map(k=>`<div class="fn"><b>${esc(k.n)}</b><div>${esc(k.d)}</div>${tipHtml(k.t)}</div>`)
+       .concat(M.filter(m=>m.c===c&&hit(m.q,m.a,m.t,c)).map(m=>`<div class="fn"><div>${esc(m.q)}</div><b>${esc(m.a)}</b>${tipHtml(m.t)}</div>`))
+       .concat(C.filter(f=>f.c===c&&hit(f.n,f.fm,f.t,c)).map(f=>`<div class="fn"><b>${esc(f.n)}</b><div><span class="code">${esc(f.fm)}</span></div>${tipHtml(f.t)}</div>`));
+      return h.length?`<h2>${subjOf(c)} · ${c}</h2>${h.join("")}`:"";
+    }).join("")||`<p class="muted">검색 결과가 없어요.</p>`;
+  };
+  paint(); $("s").oninput=paint; $("back").onclick=home;
+}
+
+home();
+</script>
+</body>
+</html>
